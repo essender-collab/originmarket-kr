@@ -252,16 +252,16 @@
   .hero {
     background: #000000;
     color: #FFFFFF;
-    padding: 72px 0 0;
+    padding: 64px 0 0;
     border-bottom: 1px solid #1A1A1A;
   }
 
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr);
-    gap: 56px;
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.86fr);
+    gap: 48px;
     align-items: center;
-    padding-bottom: 64px;
+    padding-bottom: 56px;
   }
 
   .hero-eyebrow {
@@ -297,25 +297,281 @@
 
   .hero-right {
     border-left: 1px solid var(--line-dark);
-    padding-left: 48px;
+    padding-left: 44px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 20px;
+    min-width: 0;
   }
 
-  .hero-logo-frame {
+  /* 2a. Hero rolling showcase */
+  .hero-showcase {
+    position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
-    background: #000000;
+    background: #0B0B0B;
     border: 1px solid var(--line-dark);
+    isolation: isolate;
+    transition: border-color 0.2s ease;
   }
 
-  .hero-logo-frame img {
+  .hero-showcase:hover { border-color: #FFFFFF; }
+
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #0B0B0B;
+    color: inherit;
+    cursor: pointer;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateX(14%) scale(1.03);
+    transition: opacity 0.62s ease, transform 0.78s cubic-bezier(0.22, 0.7, 0.2, 1);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .hero-slide img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
+    transform: scale(1.02);
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .hero-slide.is-active {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    pointer-events: auto;
+    z-index: 2;
+  }
+
+  .hero-slide.is-active img {
+    animation: showcaseZoom 2.6s ease-out both;
+  }
+
+  .hero-slide.is-leaving {
+    opacity: 0;
+    transform: translateX(-14%) scale(1.03);
+    z-index: 1;
+  }
+
+  @keyframes showcaseZoom {
+    from { transform: scale(1.02); }
+    to { transform: scale(1.085); }
+  }
+
+  .hero-showcase::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 24%),
+      linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.42) 22%, rgba(0, 0, 0, 0) 50%);
+  }
+
+  .showcase-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 9px 4px 4px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+  }
+
+  .showcase-badge img {
+    width: 24px;
+    height: 24px;
+    object-fit: cover;
     object-position: center 52%;
+    display: block;
+  }
+
+  .showcase-badge span {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    line-height: 1;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+
+  .showcase-counter {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 4;
+    padding: 5px 7px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+  }
+
+  .showcase-meta {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 16px;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .showcase-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  .showcase-chip {
+    display: inline-block;
+    padding: 4px 7px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .showcase-chip-brand { background: #FFFFFF; color: #000000; }
+  .showcase-chip-cat {
+    background: rgba(0, 0, 0, 0.42);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .showcase-title {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: #FFFFFF;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .showcase-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    z-index: 5;
+    background: rgba(255, 255, 255, 0.2);
+    pointer-events: none;
+  }
+
+  .showcase-progress-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #FFFFFF;
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+
+  @keyframes showcaseProgress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide,
+    .hero-slide img {
+      transition: none !important;
+      animation: none !important;
+      transform: none !important;
+    }
+    .hero-slide { opacity: 0; }
+    .hero-slide.is-active { opacity: 1; }
+    .hero-slide.is-leaving { opacity: 0; }
+  }
+
+  /* 2b. Hero pictogram strip */
+  .hero-pictos {
+    padding: 0 0 52px;
+  }
+
+  .picto-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line-dark);
+    border: 1px solid var(--line-dark);
+  }
+
+  .picto-item {
+    background: #000000;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 22px 18px 24px;
+    min-width: 0;
+    text-decoration: none;
+    transition: background 0.16s ease;
+  }
+
+  .picto-item:hover { background: #101010; }
+
+  .picto-item svg {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    transition: transform 0.18s ease;
+  }
+
+  .picto-item:hover svg { transform: translateY(-2px); }
+
+  .picto-item strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .picto-item span {
+    display: block;
+    margin-top: 4px;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.3;
+    color: #8F8F8F;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
   }
 
   .hero-metrics {
@@ -551,15 +807,33 @@
   .cat-tile:hover div span,
   .cat-tile.active div span { color: #555555; }
 
-  .cat-tile > span {
+  .cat-tile > div { flex: 1; min-width: 0; }
+
+  .cat-tile .cat-icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    color: currentColor;
+  }
+
+  .cat-tile .cat-icon svg {
+    width: 28px;
+    height: 28px;
+    display: block;
+  }
+
+  .cat-tile .cat-arrow {
     font-size: 18px;
     line-height: 1;
     flex-shrink: 0;
     transition: transform 0.16s ease;
   }
 
-  .cat-tile:hover > span,
-  .cat-tile.active > span { transform: translateX(3px); }
+  .cat-tile:hover .cat-arrow,
+  .cat-tile.active .cat-arrow { transform: translateX(3px); }
 
   .status-msg {
     padding: 32px 18px;
@@ -877,7 +1151,7 @@
     .hero-grid {
       grid-template-columns: 1fr;
       gap: 36px;
-      padding-bottom: 48px;
+      padding-bottom: 44px;
     }
     .hero-left h1 { font-size: clamp(34px, 9vw, 56px); }
     .hero-right {
@@ -887,6 +1161,16 @@
       padding-top: 28px;
       max-width: 440px;
     }
+    .hero-showcase { aspect-ratio: 1 / 1; }
+    .hero-pictos { padding-bottom: 44px; }
+  }
+
+  @media (max-width: 760px) {
+    .picto-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .picto-item { padding: 18px 12px 20px; gap: 10px; }
+    .picto-item strong { font-size: 12.5px; }
+    .picto-item span { font-size: 9px; letter-spacing: 0.1em; }
+    .picto-item svg { width: 26px; height: 26px; }
   }
 
   @media (max-width: 720px) {
@@ -910,6 +1194,9 @@
     .sec-head > span { text-align: left; }
     .hero { padding-top: 44px; }
     .hero-desc { font-size: 14px; }
+    .hero-grid { padding-bottom: 36px; }
+    .hero-pictos { padding-bottom: 36px; }
+    .showcase-title { font-size: 12.5px; }
     #curatedSection, #itemsSection, #brandsSection, #brandDetailArea,
     #new26Section, #processSection, #orderSection {
       scroll-margin-top: 176px;
@@ -924,8 +1211,11 @@
     .btn { padding: 0 12px; font-size: 11.5px; }
     .prod-body { padding: 12px 12px 14px; }
     .prod-name { font-size: 13px; }
-    .cat-tile { padding: 20px 16px; }
+    .cat-tile { padding: 20px 16px; gap: 10px; }
+    .cat-tile .cat-icon { width: 24px; height: 24px; }
+    .cat-tile .cat-icon svg { width: 22px; height: 22px; }
     .panel-box { padding: 22px 18px; }
+    .showcase-badge span { font-size: 8.5px; letter-spacing: 0.14em; }
   }
 </style>
 </head>
@@ -979,8 +1269,21 @@
           </div>
         </div>
         <div class="hero-right">
-          <div class="hero-logo-frame">
-            <img src="logo.jpg" alt="Origin Market 공식 로고" />
+          <div class="hero-showcase" id="heroShowcase" role="region" aria-roledescription="carousel" aria-label="오리진마켓 추천 명품 롤링 쇼케이스">
+            <div class="showcase-slides" id="showcaseSlides"></div>
+            <div class="showcase-badge" aria-hidden="true">
+              <img src="logo.jpg" alt="" />
+              <span>ORIGIN MARKET</span>
+            </div>
+            <span class="showcase-counter" id="showcaseCounter" aria-hidden="true">01 / 04</span>
+            <div class="showcase-meta">
+              <div class="showcase-chips">
+                <span class="showcase-chip showcase-chip-brand" id="showcaseBrand">GUCCI</span>
+                <span class="showcase-chip showcase-chip-cat" id="showcaseCat">BAG</span>
+              </div>
+              <p class="showcase-title" id="showcaseTitle">블랙 GG 레더 패치 쇼퍼백</p>
+            </div>
+            <div class="showcase-progress" aria-hidden="true"><span class="showcase-progress-fill" id="showcaseProgress"></span></div>
           </div>
           <div class="hero-metrics">
             <div>
@@ -995,6 +1298,38 @@
               <span class="metric-val">1~4일</span>
               <span class="metric-lbl">국내배송</span>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Pictogram Strip -->
+      <div class="hero-pictos">
+        <div class="container">
+          <div class="picto-grid">
+            <a class="picto-item" href="#itemsSection">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.5h15l1.2 10.5H3.3L4.5 9.5Z"/><path d="M8.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+              <div><strong>가방</strong><span>BAGS</span></div>
+            </a>
+            <a class="picto-item" href="#itemsSection">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.8 4 4.5 5.8 3 10.2l3.7 1.2V20h10.6v-8.6L21 10.2l-1.5-4.4L15.2 4a3.2 3.2 0 0 1-6.4 0Z"/></svg>
+              <div><strong>의류</strong><span>APPAREL</span></div>
+            </a>
+            <a class="picto-item" href="#itemsSection">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17v-5.2l4.4 1 2.6-3.2 5.4 3.6 4.9 1.5c.7.2 1.2.9 1.2 1.7V17H3Z"/><path d="M3 17h19"/><path d="M10 9.6l1.4 1.4M12.4 11.2l1.4 1.4"/></svg>
+              <div><strong>슈즈</strong><span>SHOES</span></div>
+            </a>
+            <a class="picto-item" href="#itemsSection">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M9.4 7.6 9.9 3.4h4.2l.5 4.2M9.4 16.4l.5 4.2h4.2l.5-4.2"/><path d="M12 9.6V12l1.7 1.1"/></svg>
+              <div><strong>시계·주얼리</strong><span>WATCH &amp; JEWELRY</span></div>
+            </a>
+            <a class="picto-item" href="#itemsSection">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="12" rx="1.8"/><path d="M20.5 10.4h-4.3a2.3 2.3 0 0 0 0 4.6h4.3"/><path d="M3.5 10.4h9.4"/></svg>
+              <div><strong>지갑·액세서리</strong><span>WALLETS &amp; ACCS</span></div>
+            </a>
+            <a class="picto-item" href="#orderSection">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.2 12 4l8.5 4.2v7.6L12 20l-8.5-4.2V8.2Z"/><path d="M3.5 8.2 12 12.4l8.5-4.2"/><path d="M12 12.4V20"/><path d="M7.8 6.1 16.2 10.3"/></svg>
+              <div><strong>자사 단독 수입</strong><span>1~4일 국내배송</span></div>
+            </a>
           </div>
         </div>
       </div>
@@ -1086,28 +1421,34 @@
         </div>
         <div class="cat-tiles">
           <button class="cat-tile" data-kw="가방 · 백팩 · 토트" type="button">
+            <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9.5h15l1.2 10.5H3.3L4.5 9.5Z"/><path d="M8.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5"/></svg></span>
             <div><strong>BAGS</strong><span>토트, 백팩, 크로스백</span></div>
-            <span aria-hidden="true">→</span>
+            <span class="cat-arrow" aria-hidden="true">→</span>
           </button>
           <button class="cat-tile" data-kw="슈즈 · 스니커즈" type="button">
+            <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17v-5.2l4.4 1 2.6-3.2 5.4 3.6 4.9 1.5c.7.2 1.2.9 1.2 1.7V17H3Z"/><path d="M3 17h19"/><path d="M10 9.6l1.4 1.4M12.4 11.2l1.4 1.4"/></svg></span>
             <div><strong>SHOES</strong><span>스니커즈, 로퍼, 부츠</span></div>
-            <span aria-hidden="true">→</span>
+            <span class="cat-arrow" aria-hidden="true">→</span>
           </button>
           <button class="cat-tile" data-kw="상의 · 반팔 · 니트" type="button">
+            <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.8 4 4.5 5.8 3 10.2l3.7 1.2V20h10.6v-8.6L21 10.2l-1.5-4.4L15.2 4a3.2 3.2 0 0 1-6.4 0Z"/></svg></span>
             <div><strong>TOPS</strong><span>반팔, 맨투맨, 니트</span></div>
-            <span aria-hidden="true">→</span>
+            <span class="cat-arrow" aria-hidden="true">→</span>
           </button>
           <button class="cat-tile" data-kw="아우터 · 자켓 · 패딩" type="button">
+            <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.8 4.8 5.6 3 11.8l2.8.9V20h12.4v-7.3l2.8-.9-1.8-6.2L15 3.8l-3 2.6-3-2.6Z"/><path d="M12 6.4V20"/></svg></span>
             <div><strong>OUTER</strong><span>블루종, 자켓, 패딩</span></div>
-            <span aria-hidden="true">→</span>
+            <span class="cat-arrow" aria-hidden="true">→</span>
           </button>
           <button class="cat-tile" data-kw="지갑 · 벨트" type="button">
+            <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="17" height="12" rx="1.8"/><path d="M20.5 10.4h-4.3a2.3 2.3 0 0 0 0 4.6h4.3"/><path d="M3.5 10.4h9.4"/></svg></span>
             <div><strong>WALLETS &amp; BELTS</strong><span>반지갑, 카드지갑, 벨트</span></div>
-            <span aria-hidden="true">→</span>
+            <span class="cat-arrow" aria-hidden="true">→</span>
           </button>
           <button class="cat-tile" data-kw="모자 · 볼캡 · 잡화" type="button">
+            <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 3.8 12 3l2.8.8-.9 2.4H10.1l-.9-2.4Z"/><path d="M10.1 6.2 9 15.8 12 20.5l3-4.7-1.1-9.6"/></svg></span>
             <div><strong>ACCESSORIES</strong><span>볼캡, 버킷햇, 넥타이</span></div>
-            <span aria-hidden="true">→</span>
+            <span class="cat-arrow" aria-hidden="true">→</span>
           </button>
         </div>
         <div id="catNotice" class="status-msg" style="margin-top:16px; display:none;"></div>
@@ -1439,9 +1780,202 @@
   document.getElementById('modalClose').addEventListener('click', () => backdrop.classList.remove('open'));
   backdrop.addEventListener('click', e => { if (e.target === backdrop) backdrop.classList.remove('open'); });
 
+  // ── Hero Rolling Showcase ─────────────────────────────
+  const HERO_STATIC_SLIDES = [
+    { key: 'static:gucci-front.jpg', img: 'gucci-front.jpg', brand: 'GUCCI', cat: 'BAG', title: '블랙 GG 레더 패치 쇼퍼백' },
+    { key: 'static:tb-polo.jpg', img: 'tb-polo.jpg', brand: 'THOM BROWNE', cat: 'KNIT POLO', title: '사선 완장 니트 반팔 폴로 4컬러' },
+    { key: 'static:gucci-tote.jpg', img: 'gucci-tote.jpg', brand: 'GUCCI', cat: 'TOTE BAG', title: 'GG 수프림 캔버스 투웨이 토트백' },
+    { key: 'static:gucci-strap.jpg', img: 'gucci-strap.jpg', brand: 'GUCCI', cat: 'STRAP DETAIL', title: '시그니처 웹 스트랩 투웨이 백' }
+  ];
+
+  const HERO_NEW_META = {
+    '1FCNQ5xFqxjp8qM0DWXjKtz04Bwr6Z5U2': { brand: 'BOTTEGA VENETA', cat: 'BAG', title: '인트레치아토 탑핸들 백' },
+    '1fiojZzHWpeLXuttB4vuhzg5yGw5n6jYC': { brand: 'FRED', cat: 'JEWELRY', title: 'Force 10 브레이슬릿 박스' },
+    '1sQ9EvRCc50rPn3Ri0S3QFo-NuF9zBdvs': { brand: 'GOYARD', cat: 'WALLET', title: '카드지갑 · 패키지 구성' },
+    '1uia1GPxBtKcOcIE1nq6Jo4Mzsy2U6cUQ': { brand: 'BOTTEGA VENETA', cat: 'BAG', title: '인트레치아토 위빙 레더 백' },
+    '1oo95SS4mE7uTAjkFtMj6bKFv5MPCuw5r': { brand: 'FRED', cat: 'JEWELRY', title: 'Force 10 브레이슬릿 · 케이스' },
+    '1NaF0WGhpdwvwXUjE87QUmafeWpRwS2AR': { brand: 'BOTTEGA VENETA', cat: 'BELT', title: '인트레치아토 벨트 · 박스 구성' },
+    '19FNCqGXTWnbd1dayMkiKv6kLqNn-uFtO': { brand: 'BOTTEGA VENETA', cat: 'BAG', title: '인트레치아토 위빙 토트백' },
+    '1mEkGsA9k0VDYKbmc_wYxbIlP2sO5YlX4': { brand: 'GOYARD', cat: 'WALLET', title: '카드지갑 · 브라운 내피' },
+    '1QDuXXDIqVjpqPpsq5lDXTGrcr_vfaarH': { brand: 'BOTTEGA VENETA', cat: 'BELT', title: '인트레치아토 벨트 4컬러' }
+  };
+  const HERO_NEW_ORDER = Object.keys(HERO_NEW_META);
+  const HERO_NEW_LIMIT = 9;
+
+  (function initHeroShowcase() {
+    const root = document.getElementById('heroShowcase');
+    if (!root) return;
+    const slidesEl = document.getElementById('showcaseSlides');
+    const brandEl = document.getElementById('showcaseBrand');
+    const catEl = document.getElementById('showcaseCat');
+    const titleEl = document.getElementById('showcaseTitle');
+    const counterEl = document.getElementById('showcaseCounter');
+    const progressEl = document.getElementById('showcaseProgress');
+    const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    const pool = [];
+    const seen = new Set();
+    let index = 0;
+    let started = false;
+    let timer = null;
+
+    const pad = n => String(n).padStart(2, '0');
+    const nextHold = () => 1900 + Math.round(Math.random() * 300);
+
+    function makeSlide(item) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hero-slide';
+      btn.tabIndex = -1;
+      btn.setAttribute('aria-hidden', 'true');
+      btn.setAttribute('aria-label', item.brand + ' ' + item.title + ' — 카톡 가격 문의');
+      const img = document.createElement('img');
+      img.src = item.img;
+      img.alt = item.brand + ' ' + item.title;
+      img.decoding = 'async';
+      img.draggable = false;
+      btn.appendChild(img);
+      btn.addEventListener('click', () => openModal(item.img, item.brand, item.title));
+      slidesEl.appendChild(btn);
+      return btn;
+    }
+
+    function paintMeta() {
+      const cur = pool[index];
+      if (!cur) return;
+      brandEl.textContent = cur.brand;
+      catEl.textContent = cur.cat;
+      titleEl.textContent = cur.title;
+      counterEl.textContent = pad(index + 1) + ' / ' + pad(pool.length);
+    }
+
+    function runProgress(ms) {
+      progressEl.style.animation = 'none';
+      void progressEl.offsetWidth;
+      if (reduceMotion) {
+        progressEl.style.transform = 'scaleX(1)';
+        return;
+      }
+      progressEl.style.transform = '';
+      progressEl.style.animation = 'showcaseProgress ' + ms + 'ms linear forwards';
+    }
+
+    function scheduleNext(ms) {
+      clearTimeout(timer);
+      timer = null;
+      if (pool.length < 2) return;
+      timer = setTimeout(() => {
+        if (document.hidden) return;
+        showSlide(index + 1);
+      }, ms);
+    }
+
+    function showSlide(target) {
+      if (!pool.length) return;
+      const prev = pool[index];
+      const cur = pool[((target % pool.length) + pool.length) % pool.length];
+      index = pool.indexOf(cur);
+      if (prev && prev !== cur) {
+        prev.el.classList.remove('is-active');
+        prev.el.classList.add('is-leaving');
+        prev.el.tabIndex = -1;
+        prev.el.setAttribute('aria-hidden', 'true');
+        clearTimeout(prev.leaveTimer);
+        prev.leaveTimer = setTimeout(() => prev.el.classList.remove('is-leaving'), 900);
+      }
+      cur.el.classList.remove('is-leaving');
+      cur.el.classList.add('is-active');
+      cur.el.tabIndex = 0;
+      cur.el.removeAttribute('aria-hidden');
+      paintMeta();
+      const hold = nextHold();
+      runProgress(hold);
+      scheduleNext(hold);
+    }
+
+    function addSlides(items) {
+      const fresh = items.filter(it => {
+        if (!it || !it.img || seen.has(it.key)) return false;
+        seen.add(it.key);
+        return true;
+      });
+      if (!fresh.length) return;
+      fresh.forEach(it => pool.push({ ...it, el: makeSlide(it), leaveTimer: null }));
+      if (!started) {
+        started = true;
+        showSlide(0);
+      } else {
+        paintMeta();
+        if (pool.length > 1 && !timer) {
+          const hold = nextHold();
+          runProgress(hold);
+          scheduleNext(hold);
+        }
+      }
+    }
+
+    function joinNewItems(list) {
+      if (!Array.isArray(list) || !list.length) return;
+      const byId = {};
+      list.forEach(f => { if (f && f.id) byId[f.id] = f; });
+      const picked = [];
+      const used = new Set();
+      HERO_NEW_ORDER.forEach(id => {
+        if (!byId[id] || used.has(id) || seen.has('new:' + id)) return;
+        picked.push({ key: 'new:' + id, img: 'api/img/' + id, ...HERO_NEW_META[id], order: picked.length });
+        used.add(id);
+      });
+      list.forEach(f => {
+        if (picked.length >= HERO_NEW_LIMIT || !f || !f.id || used.has(f.id) || seen.has('new:' + f.id)) return;
+        const meta = HERO_NEW_META[f.id] || {
+          brand: '26 NEW IN',
+          cat: 'NEW ARRIVAL',
+          title: String(f.name || '26년 신상').replace(/\.[^.]+$/, '')
+        };
+        picked.push({ key: 'new:' + f.id, img: 'api/img/' + f.id, ...meta, order: picked.length });
+        used.add(f.id);
+      });
+      if (!picked.length) return;
+      // 이미지가 실제로 로드된 뒤에 풀에 합류시켜 빈 화면 전환을 막는다
+      const ready = [];
+      let pending = picked.length;
+      const flush = () => { if (ready.length) addSlides(ready.sort((a, b) => a.order - b.order)); };
+      picked.forEach(item => {
+        const probe = new Image();
+        let settled = false;
+        const settle = ok => {
+          if (settled) return;
+          settled = true;
+          if (ok) ready.push(item);
+          if (--pending === 0) flush();
+        };
+        probe.onload = () => settle(true);
+        probe.onerror = () => settle(false);
+        setTimeout(() => settle(false), 6000);
+        probe.src = item.img;
+      });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!started) return;
+      if (document.hidden) {
+        clearTimeout(timer);
+        timer = null;
+      } else {
+        const hold = nextHold();
+        runProgress(hold);
+        scheduleNext(hold);
+      }
+    });
+
+    window.addHeroShowcaseItems = joinNewItems;
+    addSlides(HERO_STATIC_SLIDES);
+  })();
+
   // Init
   renderBrands();
   renderProductCards(new26Grid, newItems, '26년 신상');
+  if (window.addHeroShowcaseItems) window.addHeroShowcaseItems(newItems);
 
   // 정적 호스팅(Vercel)에서는 initialData 가 없으므로 API 로 실시간 로드
   if (!window.initialData) {
@@ -1453,6 +1987,7 @@
         newItems = d.new_items || [];
         renderBrands(searchInput.value);
         renderProductCards(new26Grid, newItems, '26년 신상');
+        if (window.addHeroShowcaseItems) window.addHeroShowcaseItems(newItems);
       } catch (e) {
         brandCount.textContent = '0';
         brandGrid.innerHTML = '<div class="status-msg" style="grid-column:1/-1;">브랜드 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</div>';
