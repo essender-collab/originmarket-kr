@@ -4,65 +4,106 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Origin Market | 공식 온라인 스토어</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <style>
   :root {
-    --bg: #FFFFFF;
-    --bg-soft: #F6F6F6;
-    --bg-dark: #0A0A0A;
-    --ink: #0A0A0A;
-    --ink-sub: #525252;
-    --ink-dim: #8A8A8A;
+    --black: #000000;
+    --ink: #111111;
+    --ink-sub: #4A4A4A;
+    --ink-dim: #6E6E6E;
+    --paper: #FFFFFF;
+    --soft: #F7F7F7;
     --line: #E5E5E5;
     --line-dark: #262626;
+    --font: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
-  * {
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     -webkit-tap-highlight-color: transparent;
   }
 
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-    line-height: 1.55;
-    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
-  /* 1. Top Ticker Bar */
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  img { max-width: 100%; display: block; }
+  button, input { font: inherit; color: inherit; }
+  a { color: inherit; }
+
+  :focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+  .hero :focus-visible,
+  .band-dark :focus-visible,
+  .mall-footer :focus-visible { outline-color: #FFFFFF; }
+
+  /* Layout primitives */
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .band { padding: 76px 0; }
+  .band-white { background: var(--paper); }
+  .band-soft { background: var(--soft); }
+  .band-dark { background: #000000; color: #FFFFFF; }
+  .band + .band { border-top: 1px solid var(--line); }
+  .band-dark + .band,
+  .band + .band-dark { border-top-color: transparent; }
+
+  #curatedSection, #itemsSection, #brandsSection,
+  #new26Section, #processSection, #orderSection {
+    scroll-margin-top: 122px;
+  }
+
+  /* 0. Ticker */
   .ticker {
     background: #000000;
     color: #FFFFFF;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.04em;
-    padding: 8px 16px;
+    letter-spacing: 0.09em;
+    line-height: 1.5;
+    padding: 9px 20px;
     text-align: center;
+    border-bottom: 1px solid #1A1A1A;
   }
 
-  /* 2. Editorial Mall Header */
+  /* 1. Header */
   .mall-header {
     position: sticky;
     top: 0;
     z-index: 60;
     background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--ink);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #000000;
   }
 
   .header-inner {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 12px 18px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    gap: 20px;
+    padding-top: 13px;
+    padding-bottom: 13px;
   }
 
   .brand-lockup {
@@ -72,11 +113,12 @@
     text-decoration: none;
     color: var(--ink);
     flex-shrink: 0;
+    min-height: 44px;
   }
 
   .brand-logo-box {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     overflow: hidden;
     background: #000000;
     flex-shrink: 0;
@@ -87,48 +129,51 @@
     height: 100%;
     object-fit: cover;
     object-position: center 52%;
-    display: block;
   }
 
   .brand-wordmark {
     display: flex;
     flex-direction: column;
-    line-height: 1.1;
+    line-height: 1.05;
   }
 
   .brand-wordmark strong {
-    font-family: "Bodoni Moda", Georgia, serif;
     font-size: 18px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    font-weight: 800;
+    letter-spacing: 0.02em;
   }
 
   .brand-wordmark span {
     font-size: 10px;
-    letter-spacing: 0.18em;
+    font-weight: 600;
+    letter-spacing: 0.2em;
     color: var(--ink-dim);
+    margin-top: 4px;
   }
 
   .search-wrap {
     flex: 1;
-    max-width: 360px;
+    max-width: 420px;
+    margin-left: auto;
+    min-width: 0;
   }
 
   .search-input {
     width: 100%;
-    height: 38px;
+    height: 44px;
     padding: 0 14px;
     border: 1px solid #000000;
-    background: var(--bg-soft);
+    border-radius: 0;
+    background: #FFFFFF;
     font-size: 13px;
     color: #000000;
     outline: none;
+    -webkit-appearance: none;
     transition: background 0.15s ease;
   }
 
-  .search-input:focus {
-    background: #FFFFFF;
-  }
+  .search-input::placeholder { color: #777777; }
+  .search-input:focus { background: var(--soft); }
 
   .header-cta {
     display: flex;
@@ -141,108 +186,107 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 38px;
-    padding: 0 16px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid #000000;
+    border-radius: 0;
+    background: transparent;
     font-size: 12.5px;
     font-weight: 700;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-align: center;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
-    border: 1px solid #000000;
-    transition: opacity 0.15s ease, transform 0.12s ease;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
   }
 
-  .btn:active { transform: scale(0.985); }
-  .btn-black { background: #000000; color: #FFFFFF; }
-  .btn-white { background: #FFFFFF; color: #000000; }
+  .btn:active { transform: scale(0.98); }
+  .btn-black { background: #000000; color: #FFFFFF; border-color: #000000; }
+  .btn-black:hover { background: #FFFFFF; color: #000000; }
+  .btn-white { background: #FFFFFF; color: #000000; border-color: #000000; }
+  .btn-white:hover { background: #000000; color: #FFFFFF; }
+  .btn-sm { padding: 0 16px; font-size: 12px; }
 
-  @media (max-width: 720px) {
-    .header-inner { flex-wrap: wrap; }
-    .search-wrap { order: 3; max-width: 100%; flex-basis: 100%; }
-  }
+  .btn-solid-light { background: #FFFFFF; color: #000000; border-color: #FFFFFF; }
+  .btn-solid-light:hover { background: transparent; color: #FFFFFF; }
+  .btn-outline-light { background: transparent; color: #FFFFFF; border-color: #FFFFFF; }
+  .btn-outline-light:hover { background: #FFFFFF; color: #000000; }
 
-  /* Navigation Bar */
+  .band-dark .btn-black { background: #FFFFFF; color: #000000; border-color: #FFFFFF; }
+  .band-dark .btn-black:hover { background: transparent; color: #FFFFFF; }
+  .band-dark .btn-white { background: transparent; color: #FFFFFF; border-color: #FFFFFF; }
+  .band-dark .btn-white:hover { background: #FFFFFF; color: #000000; }
+
+  /* Navigation tabs */
   .sub-nav {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 0 18px;
     display: flex;
-    gap: 4px;
+    gap: 2px;
     overflow-x: auto;
     border-top: 1px solid var(--line);
+    scrollbar-width: none;
   }
+
+  .sub-nav::-webkit-scrollbar { display: none; }
 
   .nav-tab {
     background: none;
     border: none;
-    padding: 12px 14px;
+    border-bottom: 2px solid transparent;
+    padding: 14px 16px;
     font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
     color: var(--ink-dim);
     cursor: pointer;
     white-space: nowrap;
-    border-bottom: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
   }
 
-  .nav-tab.active {
-    color: #000000;
-    border-bottom-color: #000000;
-  }
+  .nav-tab:first-child { padding-left: 0; }
+  .nav-tab:hover { color: #000000; }
+  .nav-tab.active { color: #000000; font-weight: 800; border-bottom-color: #000000; }
 
-  /* Container */
-  .container {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 0 18px;
-  }
-
-  /* 3. Split Luxury Hero */
+  /* 2. Hero */
   .hero {
-    margin: 20px 0 0;
-    background: #0A0A0A;
+    background: #000000;
     color: #FFFFFF;
+    padding: 72px 0 0;
+    border-bottom: 1px solid #1A1A1A;
+  }
+
+  .hero-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    border: 1px solid #000000;
-  }
-
-  @media (min-width: 820px) {
-    .hero {
-      grid-template-columns: 1.2fr 0.8fr;
-      min-height: 360px;
-    }
-  }
-
-  .hero-left {
-    padding: 36px 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr);
+    gap: 56px;
+    align-items: center;
+    padding-bottom: 64px;
   }
 
   .hero-eyebrow {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.2em;
-    color: #A3A3A3;
-    margin-bottom: 14px;
+    color: #9A9A9A;
+    margin-bottom: 22px;
   }
 
   .hero-left h1 {
-    font-family: "Hahmlet", serif;
-    font-size: clamp(26px, 4.2vw, 40px);
-    font-weight: 600;
-    line-height: 1.25;
-    margin-bottom: 14px;
+    font-size: clamp(38px, 5.6vw, 76px);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+    margin-bottom: 24px;
   }
 
-  .hero-left p {
-    font-size: 14px;
-    color: #CCCCCC;
-    max-width: 480px;
-    margin-bottom: 24px;
+  .hero-desc {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #B8B8B8;
+    max-width: 520px;
+    margin-bottom: 32px;
+    letter-spacing: -0.005em;
   }
 
   .hero-actions {
@@ -252,29 +296,19 @@
   }
 
   .hero-right {
-    background: #000000;
-    border-top: 1px solid var(--line-dark);
+    border-left: 1px solid var(--line-dark);
+    padding-left: 48px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 28px;
-    gap: 18px;
-  }
-
-  @media (min-width: 820px) {
-    .hero-right {
-      border-top: none;
-      border-left: 1px solid var(--line-dark);
-    }
+    gap: 24px;
   }
 
   .hero-logo-frame {
     width: 100%;
-    max-width: 300px;
-    height: 148px;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     background: #000000;
+    border: 1px solid var(--line-dark);
   }
 
   .hero-logo-frame img {
@@ -282,82 +316,92 @@
     height: 100%;
     object-fit: cover;
     object-position: center 52%;
-    display: block;
   }
 
   .hero-metrics {
     width: 100%;
-    max-width: 300px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
     border-top: 1px solid var(--line-dark);
-    padding-top: 14px;
-    text-align: center;
+    padding-top: 20px;
   }
 
   .metric-val {
     display: block;
-    font-family: "Bodoni Moda", Georgia, serif;
-    font-size: 19px;
-    font-weight: 700;
+    font-size: clamp(24px, 2.6vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
     color: #FFFFFF;
   }
 
   .metric-lbl {
     display: block;
     font-size: 11px;
-    color: #8A8A8A;
-    margin-top: 2px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #8F8F8F;
+    margin-top: 6px;
   }
 
-  /* 4. Section Headings */
+  /* 3. Section headings */
   .sec-head {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 12px;
-    margin: 36px 0 16px;
-    padding-bottom: 10px;
-    border-bottom: 1.5px solid #000000;
+    gap: 24px;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #000000;
   }
+
+  .band-dark .sec-head { border-bottom-color: #FFFFFF; }
+
+  .sec-kicker {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--ink-dim);
+    margin-bottom: 8px;
+  }
+
+  .band-dark .sec-kicker { color: #8F8F8F; }
 
   .sec-head h2 {
-    font-family: "Hahmlet", serif;
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-size: clamp(24px, 3.2vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
   }
 
-  .sec-head span {
+  .sec-head .sec-meta,
+  .sec-head > span {
     font-size: 12px;
     color: var(--ink-sub);
+    text-align: right;
+    line-height: 1.5;
+    flex-shrink: 0;
   }
 
-  /* 5. Curated Lookbook Strip */
-  .lookbook-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
+  .band-dark .sec-head .sec-meta,
+  .band-dark .sec-head > span { color: #A3A3A3; }
 
-  @media (min-width: 780px) {
-    .lookbook-grid {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-  }
-
-  /* 6. Product Cards */
+  /* 4. Product cards & lookbook */
+  .lookbook-grid,
   .product-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 
   @media (min-width: 780px) {
+    .lookbook-grid,
     .product-grid {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
     }
   }
 
@@ -367,17 +411,20 @@
     cursor: pointer;
     display: flex;
     flex-direction: column;
-    transition: border-color 0.16s ease, transform 0.16s ease;
+    min-width: 0;
+    transition: border-color 0.18s ease, transform 0.18s ease;
   }
 
   .prod-card:hover {
     border-color: #000000;
-    transform: translateY(-2px);
+    transform: translateY(-3px);
   }
+
+  .prod-card:active { transform: translateY(-1px); }
 
   .prod-thumb {
     aspect-ratio: 4 / 5;
-    background: var(--bg-soft);
+    background: var(--soft);
     overflow: hidden;
     position: relative;
   }
@@ -386,55 +433,62 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
-    transition: transform 0.35s ease;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
-  .prod-card:hover .prod-thumb img {
-    transform: scale(1.03);
-  }
+  .prod-card:hover .prod-thumb img { transform: scale(1.04); }
 
   .prod-tag {
     position: absolute;
-    top: 10px;
-    left: 10px;
+    top: 12px;
+    left: 12px;
     background: #000000;
     color: #FFFFFF;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.08em;
-    padding: 4px 8px;
+    line-height: 1;
+    padding: 5px 8px;
   }
 
   .prod-body {
-    padding: 12px;
+    padding: 14px 14px 16px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
     flex: 1;
+    min-width: 0;
   }
 
   .prod-brand {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    color: var(--ink-sub);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
   }
 
   .prod-name {
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 600;
+    line-height: 1.4;
     color: #000000;
     word-break: break-word;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .prod-foot {
     margin-top: auto;
-    padding-top: 10px;
-    border-top: 1px solid #F0F0F0;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     font-size: 12.5px;
     font-weight: 700;
   }
@@ -443,260 +497,333 @@
     font-size: 11px;
     font-weight: 500;
     color: var(--ink-dim);
+    white-space: nowrap;
   }
 
-  /* 7. Category Showcase Tiles */
+  /* 5. Category tiles (dark band) */
   .cat-tiles {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line-dark);
+    border: 1px solid var(--line-dark);
   }
 
-  @media (min-width: 720px) {
-    .cat-tiles {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
+  @media (min-width: 900px) {
+    .cat-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
   .cat-tile {
-    border: 1px solid #000000;
-    background: #FFFFFF;
-    padding: 18px 16px;
+    background: #000000;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 0;
+    padding: 24px 22px;
     text-align: left;
     cursor: pointer;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    transition: background 0.15s ease, color 0.15s ease;
+    gap: 12px;
+    min-height: 128px;
+    transition: background 0.16s ease, color 0.16s ease;
   }
 
   .cat-tile:hover,
-  .cat-tile.active {
-    background: #000000;
-    color: #FFFFFF;
-  }
+  .cat-tile.active { background: #FFFFFF; color: #000000; }
 
   .cat-tile strong {
     display: block;
-    font-size: 15px;
-    font-weight: 700;
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
 
-  .cat-tile span {
+  .cat-tile div span {
     display: block;
-    font-size: 12px;
-    opacity: 0.7;
-    margin-top: 2px;
+    font-size: 12.5px;
+    color: #8F8F8F;
+    margin-top: 8px;
+    letter-spacing: 0;
   }
 
-  /* 8. Brand Directory */
+  .cat-tile:hover div span,
+  .cat-tile.active div span { color: #555555; }
+
+  .cat-tile > span {
+    font-size: 18px;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: transform 0.16s ease;
+  }
+
+  .cat-tile:hover > span,
+  .cat-tile.active > span { transform: translateX(3px); }
+
+  .status-msg {
+    padding: 32px 18px;
+    text-align: center;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--ink-sub);
+  }
+
+  .band-dark .status-msg {
+    background: #0A0A0A;
+    border-color: var(--line-dark);
+    color: #B5B5B5;
+  }
+
+  .band-dark .status-msg .btn { margin-top: 6px; }
+
+  /* 6. Brand directory */
   .brand-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
   }
 
   @media (min-width: 640px) {
-    .brand-grid { grid-template-columns: repeat(4, 1fr); }
+    .brand-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
-  @media (min-width: 960px) {
-    .brand-grid { grid-template-columns: repeat(5, 1fr); }
+  @media (min-width: 1000px) {
+    .brand-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   }
 
   .brand-chip {
     background: #FFFFFF;
-    border: 1px solid var(--line);
-    padding: 12px 12px;
+    border: none;
+    border-radius: 0;
+    padding: 15px 16px;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     color: #000000;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
-    transition: all 0.14s ease;
+    gap: 8px;
+    text-align: left;
+    min-height: 48px;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+
+  .brand-chip span:first-child { line-height: 1.35; }
+
+  .brand-chip span:last-child {
+    font-size: 12px;
+    color: var(--ink-dim);
+    flex-shrink: 0;
+    transition: transform 0.14s ease;
   }
 
   .brand-chip:hover,
-  .brand-chip.active {
-    background: #000000;
-    color: #FFFFFF;
-    border-color: #000000;
-  }
+  .brand-chip.active { background: #000000; color: #FFFFFF; }
+
+  .brand-chip:hover span:last-child,
+  .brand-chip.active span:last-child { color: #FFFFFF; transform: translateX(3px); }
+
+  .brand-grid .status-msg { background: #FFFFFF; }
 
   .sub-pills {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin: 14px 0 18px;
+    margin: 0 0 24px;
   }
 
   .sub-pill {
     border: 1px solid #000000;
+    border-radius: 0;
     background: #FFFFFF;
     color: #000000;
-    padding: 8px 14px;
+    padding: 10px 16px;
+    min-height: 44px;
     font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
+    transition: background 0.14s ease, color 0.14s ease;
   }
 
-  .sub-pill.active {
-    background: #000000;
-    color: #FFFFFF;
-  }
+  .sub-pill:hover { background: var(--soft); }
+  .sub-pill.active { background: #000000; color: #FFFFFF; }
 
-  .status-msg {
-    padding: 28px 16px;
-    text-align: center;
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    font-size: 13.5px;
-    color: var(--ink-sub);
-  }
-
-  /* 9. Process Strip */
+  /* 7. Process strip (dark band) */
   .process-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 1px;
+    background: var(--line-dark);
+    border: 1px solid var(--line-dark);
   }
 
-  @media (min-width: 720px) {
-    .process-grid { grid-template-columns: repeat(5, 1fr); }
+  @media (min-width: 600px) {
+    .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 980px) {
+    .process-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   }
 
   .proc-card {
-    border: 1px solid var(--line);
-    background: var(--bg-soft);
-    padding: 16px 14px;
+    background: #000000;
+    padding: 26px 22px 28px;
   }
 
+  .proc-card:hover { background: #0C0C0C; }
+
   .proc-num {
-    font-family: "Bodoni Moda", Georgia, serif;
-    font-size: 18px;
-    font-weight: 700;
     display: block;
-    margin-bottom: 6px;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #FFFFFF;
+    margin-bottom: 26px;
   }
 
   .proc-card strong {
-    font-size: 14px;
     display: block;
-    margin-bottom: 4px;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
   }
 
   .proc-card p {
-    font-size: 12px;
-    color: var(--ink-sub);
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #9A9A9A;
   }
 
-  /* 10. Reviews & Order Panels */
+  /* 8. Reviews & order panels */
   .two-col {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 14px;
-    margin-top: 28px;
+    gap: 16px;
   }
 
-  @media (min-width: 760px) {
-    .two-col { grid-template-columns: 1fr 1fr; }
+  @media (min-width: 820px) {
+    .two-col { grid-template-columns: 1fr 1fr; gap: 20px; }
   }
 
   .panel-box {
     border: 1px solid #000000;
-    padding: 22px 20px;
+    padding: 28px 24px;
     background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
   }
 
   .panel-box h3 {
-    font-family: "Hahmlet", serif;
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 12px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    margin-bottom: 18px;
   }
 
   .bank-bar {
     background: #000000;
     color: #FFFFFF;
-    padding: 12px 14px;
+    padding: 14px 16px;
     font-size: 14px;
     font-weight: 700;
-    margin-bottom: 12px;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 16px;
   }
 
   .bullet-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    font-size: 13px;
+    gap: 8px;
+    font-size: 13.5px;
+    line-height: 1.65;
     color: var(--ink-sub);
   }
 
-  /* 11. Luxury Mall Footer */
+  /* 9. Footer */
   .mall-footer {
-    margin-top: 48px;
-    background: #0A0A0A;
-    color: #D4D4D4;
-    padding: 36px 18px;
+    background: #000000;
+    color: #B8B8B8;
+    border-top: 1px solid #1A1A1A;
+    padding: 56px 0 calc(24px + env(safe-area-inset-bottom));
   }
 
   .footer-inner {
-    max-width: 1180px;
-    margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 32px;
   }
 
-  @media (min-width: 720px) {
-    .footer-inner { grid-template-columns: 1.4fr 1fr 1fr; }
+  @media (min-width: 760px) {
+    .footer-inner { grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; }
   }
 
   .footer-col h4 {
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
     color: #FFFFFF;
-    margin-bottom: 10px;
+    margin-bottom: 14px;
   }
 
   .footer-col p,
   .footer-col a {
-    font-size: 12.5px;
+    font-size: 13px;
     color: #A3A3A3;
     text-decoration: none;
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
+    line-height: 1.5;
   }
 
   .footer-col a:hover { color: #FFFFFF; }
 
-  /* Quick View Modal */
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid #1E1E1E;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #7A7A7A;
+  }
+
+  /* 10. Quick view modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.78);
     display: none;
     align-items: flex-end;
     justify-content: center;
   }
 
   @media (min-width: 640px) {
-    .modal-backdrop { align-items: center; padding: 20px; }
+    .modal-backdrop { align-items: center; padding: 24px; }
   }
 
   .modal-backdrop.open { display: flex; }
 
   .modal-sheet {
     width: 100%;
-    max-width: 480px;
+    max-width: 500px;
     background: #FFFFFF;
+    color: var(--ink);
     border: 1px solid #000000;
     max-height: 90vh;
     overflow-y: auto;
@@ -706,33 +833,95 @@
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    background: var(--bg-soft);
+    background: var(--soft);
     display: block;
   }
 
   .modal-body {
-    padding: 20px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }
 
   .modal-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin-top: 6px;
+    margin-top: 8px;
   }
 
   .modal-close {
     width: 100%;
-    height: 40px;
+    min-height: 46px;
     border: 1px solid #000000;
+    border-radius: 0;
     background: #FFFFFF;
     color: #000000;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
+    margin-top: 2px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .modal-close:hover { background: #000000; color: #FFFFFF; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero { padding-top: 52px; }
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding-bottom: 48px;
+    }
+    .hero-left h1 { font-size: clamp(34px, 9vw, 56px); }
+    .hero-right {
+      border-left: 0;
+      border-top: 1px solid var(--line-dark);
+      padding-left: 0;
+      padding-top: 28px;
+      max-width: 440px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .header-inner { flex-wrap: wrap; gap: 12px; }
+    .search-wrap {
+      order: 3;
+      flex-basis: 100%;
+      max-width: none;
+      margin-left: 0;
+    }
+    .header-cta { margin-left: auto; }
+    .band { padding: 52px 0; }
+    .sec-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .sec-head .sec-meta,
+    .sec-head > span { text-align: left; }
+    .hero { padding-top: 44px; }
+    .hero-desc { font-size: 14px; }
+    #curatedSection, #itemsSection, #brandsSection,
+    #new26Section, #processSection, #orderSection {
+      scroll-margin-top: 176px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .header-inner { gap: 10px; }
+    .brand-logo-box { width: 36px; height: 36px; }
+    .brand-wordmark strong { font-size: 15px; }
+    .brand-wordmark span { font-size: 9px; letter-spacing: 0.14em; }
+    .btn { padding: 0 12px; font-size: 11.5px; }
+    .prod-body { padding: 12px 12px 14px; }
+    .prod-name { font-size: 13px; }
+    .cat-tile { padding: 20px 16px; }
+    .panel-box { padding: 22px 18px; }
   }
 </style>
 </head>
@@ -742,28 +931,28 @@
   </div>
 
   <header class="mall-header">
-    <div class="header-inner">
-      <a class="brand-lockup" href="#top">
-        <div class="brand-logo-box">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="#top" aria-label="Origin Market 홈">
+        <span class="brand-logo-box">
           <img src="logo.jpg" alt="Origin Market 로고" />
-        </div>
-        <div class="brand-wordmark">
+        </span>
+        <span class="brand-wordmark">
           <strong>ORIGIN MARKET</strong>
           <span>PRIVATE BOUTIQUE</span>
-        </div>
+        </span>
       </a>
 
       <div class="search-wrap">
-        <input id="searchInput" class="search-input" type="search" placeholder="브랜드 검색 (예: 구찌, 디올, 톰브라운, 몽클레어)" />
+        <input id="searchInput" class="search-input" type="search" placeholder="브랜드 검색 (예: 구찌, 디올, 톰브라운, 몽클레어)" aria-label="브랜드 검색" />
       </div>
 
       <div class="header-cta">
         <a class="btn btn-white" href="https://wirehaired-jury-a7b.notion.site/Review-e366eabae9ad410688ac319882bb4a8b?pvs=4" target="_blank" rel="noopener">실시간 후기</a>
-        <a class="btn btn-black" href="https://open.kakao.com/o/sLOBkXvd" target="_blank" rel="noopener">카톡 문의</a>
+        <a class="btn btn-black" href="https://open.kakao.com/o/sM957WUd" target="_blank" rel="noopener">카톡 문의</a>
       </div>
     </div>
 
-    <nav class="sub-nav" aria-label="메인 카테고리">
+    <nav class="sub-nav container" aria-label="메인 카테고리">
       <button class="nav-tab active" data-tab="all">홈 · 전체보기</button>
       <button class="nav-tab" data-tab="brands">브랜드별 (78)</button>
       <button class="nav-tab" data-tab="new26">26년 신상</button>
@@ -772,217 +961,258 @@
     </nav>
   </header>
 
-  <main class="container" id="top">
-    <!-- Split Editorial Hero -->
+  <main id="top">
+    <!-- Editorial Hero -->
     <section class="hero">
-      <div class="hero-left">
-        <span class="hero-eyebrow">SEVEN YEARS · 1,000+ VERIFIED REVIEWS</span>
-        <h1>단골과 전통으로 이어온<br />자사 단독 수입 부티크</h1>
-        <p>구글 드라이브 전체 브랜드와 신상 제품이 실시간으로 연동됩니다. 모든 제품 가격은 시세에 따라 달라지므로 카카오톡으로 편하게 문의해 주세요.</p>
-        <div class="hero-actions">
-          <a class="btn btn-white" href="https://open.kakao.com/o/sLOBkXvd" target="_blank" rel="noopener">24H 카톡 가격·재고 문의</a>
-          <a class="btn btn-black" style="border-color:#FFFFFF;" href="https://docs.google.com/forms/d/1MBqvXNofOqBVXMq8NkXSE97ZzzzTw8kf0wUQ_DVwLDc/viewform" target="_blank" rel="noopener">단골 주문서 작성</a>
-        </div>
-      </div>
-      <div class="hero-right">
-        <div class="hero-logo-frame">
-          <img src="logo.jpg" alt="Origin Market 공식 로고" />
-        </div>
-        <div class="hero-metrics">
-          <div>
-            <span class="metric-val">7년+</span>
-            <span class="metric-lbl">운영 전통</span>
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <p class="hero-eyebrow">SEVEN YEARS · 1,000+ VERIFIED REVIEWS</p>
+          <h1>단골과 전통으로<br />이어온 자사 단독<br />수입 부티크</h1>
+          <p class="hero-desc">구글 드라이브 전체 브랜드와 신상 제품이 실시간으로 연동됩니다. 모든 제품 가격은 시세에 따라 달라지므로 카카오톡으로 편하게 문의해 주세요.</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid-light" href="https://open.kakao.com/o/sM957WUd" target="_blank" rel="noopener">24H 카톡 가격·재고 문의</a>
+            <a class="btn btn-outline-light" href="https://docs.google.com/forms/d/1MBqvXNofOqBVXMq8NkXSE97ZzzzTw8kf0wUQ_DVwLDc/viewform" target="_blank" rel="noopener">단골 주문서 작성</a>
           </div>
-          <div>
-            <span class="metric-val">1,000+</span>
-            <span class="metric-lbl">누적 후기</span>
+        </div>
+        <div class="hero-right">
+          <div class="hero-logo-frame">
+            <img src="logo.jpg" alt="Origin Market 공식 로고" />
           </div>
-          <div>
-            <span class="metric-val">1~4일</span>
-            <span class="metric-lbl">국내배송</span>
+          <div class="hero-metrics">
+            <div>
+              <span class="metric-val">7년+</span>
+              <span class="metric-lbl">운영 전통</span>
+            </div>
+            <div>
+              <span class="metric-val">1,000+</span>
+              <span class="metric-lbl">누적 후기</span>
+            </div>
+            <div>
+              <span class="metric-val">1~4일</span>
+              <span class="metric-lbl">국내배송</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Curated Highlights -->
-    <section id="curatedSection">
-      <div class="sec-head">
-        <h2>CURATED HIGHLIGHTS</h2>
-        <span>클릭 시 카톡 문의 및 주문서 바로 연결</span>
-      </div>
-      <div class="lookbook-grid">
-        <article class="prod-card curated-item" data-img="tb-polo.jpg" data-brand="THOM BROWNE" data-name="사선 완장 니트 반팔 폴로 4컬러">
-          <div class="prod-thumb">
-            <img src="tb-polo.jpg" alt="톰브라운 니트 폴로" />
-            <span class="prod-tag">BEST</span>
+    <section id="curatedSection" class="band band-white">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-title">
+            <span class="sec-kicker">01 — LOOKBOOK</span>
+            <h2>CURATED HIGHLIGHTS</h2>
           </div>
-          <div class="prod-body">
-            <span class="prod-brand">THOM BROWNE</span>
-            <span class="prod-name">사선 완장 니트 반팔 폴로 4컬러</span>
-            <div class="prod-foot">
-              <span>가격 문의</span>
-              <span>국내배송</span>
+          <span class="sec-meta">클릭 시 카톡 문의 및 주문서 바로 연결</span>
+        </div>
+        <div class="lookbook-grid">
+          <article class="prod-card curated-item" data-img="tb-polo.jpg" data-brand="THOM BROWNE" data-name="사선 완장 니트 반팔 폴로 4컬러">
+            <div class="prod-thumb">
+              <img src="tb-polo.jpg" alt="톰브라운 니트 폴로" />
+              <span class="prod-tag">BEST</span>
             </div>
-          </div>
-        </article>
+            <div class="prod-body">
+              <span class="prod-brand">THOM BROWNE</span>
+              <span class="prod-name">사선 완장 니트 반팔 폴로 4컬러</span>
+              <div class="prod-foot">
+                <span>가격 문의</span>
+                <span>국내배송</span>
+              </div>
+            </div>
+          </article>
 
-        <article class="prod-card curated-item" data-img="gucci-tote.jpg" data-brand="GUCCI" data-name="GG 수프림 캔버스 투웨이 토트백">
-          <div class="prod-thumb">
-            <img src="gucci-tote.jpg" alt="구찌 GG 토트백" />
-            <span class="prod-tag">BEST</span>
-          </div>
-          <div class="prod-body">
-            <span class="prod-brand">GUCCI</span>
-            <span class="prod-name">GG 수프림 캔버스 투웨이 토트백</span>
-            <div class="prod-foot">
-              <span>가격 문의</span>
-              <span>국내배송</span>
+          <article class="prod-card curated-item" data-img="gucci-tote.jpg" data-brand="GUCCI" data-name="GG 수프림 캔버스 투웨이 토트백">
+            <div class="prod-thumb">
+              <img src="gucci-tote.jpg" alt="구찌 GG 토트백" />
+              <span class="prod-tag">BEST</span>
             </div>
-          </div>
-        </article>
+            <div class="prod-body">
+              <span class="prod-brand">GUCCI</span>
+              <span class="prod-name">GG 수프림 캔버스 투웨이 토트백</span>
+              <div class="prod-foot">
+                <span>가격 문의</span>
+                <span>국내배송</span>
+              </div>
+            </div>
+          </article>
 
-        <article class="prod-card curated-item" data-img="gucci-front.jpg" data-brand="GUCCI" data-name="블랙 GG 레더 패치 쇼퍼백">
-          <div class="prod-thumb">
-            <img src="gucci-front.jpg" alt="구찌 블랙 쇼퍼백" />
-            <span class="prod-tag">실물컷</span>
-          </div>
-          <div class="prod-body">
-            <span class="prod-brand">GUCCI</span>
-            <span class="prod-name">블랙 GG 레더 패치 쇼퍼백</span>
-            <div class="prod-foot">
-              <span>가격 문의</span>
-              <span>국내배송</span>
+          <article class="prod-card curated-item" data-img="gucci-front.jpg" data-brand="GUCCI" data-name="블랙 GG 레더 패치 쇼퍼백">
+            <div class="prod-thumb">
+              <img src="gucci-front.jpg" alt="구찌 블랙 쇼퍼백" />
+              <span class="prod-tag">실물컷</span>
             </div>
-          </div>
-        </article>
+            <div class="prod-body">
+              <span class="prod-brand">GUCCI</span>
+              <span class="prod-name">블랙 GG 레더 패치 쇼퍼백</span>
+              <div class="prod-foot">
+                <span>가격 문의</span>
+                <span>국내배송</span>
+              </div>
+            </div>
+          </article>
 
-        <article class="prod-card curated-item" data-img="gucci-strap.jpg" data-brand="GUCCI" data-name="시그니처 웹 스트랩 투웨이 백">
-          <div class="prod-thumb">
-            <img src="gucci-strap.jpg" alt="구찌 웹 스트랩 백" />
-            <span class="prod-tag">디테일</span>
-          </div>
-          <div class="prod-body">
-            <span class="prod-brand">GUCCI</span>
-            <span class="prod-name">시그니처 웹 스트랩 투웨이 백</span>
-            <div class="prod-foot">
-              <span>가격 문의</span>
-              <span>국내배송</span>
+          <article class="prod-card curated-item" data-img="gucci-strap.jpg" data-brand="GUCCI" data-name="시그니처 웹 스트랩 투웨이 백">
+            <div class="prod-thumb">
+              <img src="gucci-strap.jpg" alt="구찌 웹 스트랩 백" />
+              <span class="prod-tag">디테일</span>
             </div>
-          </div>
-        </article>
+            <div class="prod-body">
+              <span class="prod-brand">GUCCI</span>
+              <span class="prod-name">시그니처 웹 스트랩 투웨이 백</span>
+              <div class="prod-foot">
+                <span>가격 문의</span>
+                <span>국내배송</span>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Category Showcase -->
-    <section id="itemsSection">
-      <div class="sec-head">
-        <h2>SHOP BY CATEGORY</h2>
-        <span>품목별 안내 및 1:1 소싱 문의</span>
+    <!-- Category Showcase (dark band) -->
+    <section id="itemsSection" class="band band-dark">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-title">
+            <span class="sec-kicker">02 — CATEGORY</span>
+            <h2>SHOP BY CATEGORY</h2>
+          </div>
+          <span class="sec-meta">품목별 안내 및 1:1 소싱 문의</span>
+        </div>
+        <div class="cat-tiles">
+          <button class="cat-tile" data-kw="가방 · 백팩 · 토트" type="button">
+            <div><strong>BAGS</strong><span>토트, 백팩, 크로스백</span></div>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button class="cat-tile" data-kw="슈즈 · 스니커즈" type="button">
+            <div><strong>SHOES</strong><span>스니커즈, 로퍼, 부츠</span></div>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button class="cat-tile" data-kw="상의 · 반팔 · 니트" type="button">
+            <div><strong>TOPS</strong><span>반팔, 맨투맨, 니트</span></div>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button class="cat-tile" data-kw="아우터 · 자켓 · 패딩" type="button">
+            <div><strong>OUTER</strong><span>블루종, 자켓, 패딩</span></div>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button class="cat-tile" data-kw="지갑 · 벨트" type="button">
+            <div><strong>WALLETS &amp; BELTS</strong><span>반지갑, 카드지갑, 벨트</span></div>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button class="cat-tile" data-kw="모자 · 볼캡 · 잡화" type="button">
+            <div><strong>ACCESSORIES</strong><span>볼캡, 버킷햇, 넥타이</span></div>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div id="catNotice" class="status-msg" style="margin-top:16px; display:none;"></div>
       </div>
-      <div class="cat-tiles">
-        <button class="cat-tile" data-kw="가방 · 백팩 · 토트" type="button">
-          <div><strong>BAGS</strong><span>토트, 백팩, 크로스백</span></div>
-          <span>→</span>
-        </button>
-        <button class="cat-tile" data-kw="슈즈 · 스니커즈" type="button">
-          <div><strong>SHOES</strong><span>스니커즈, 로퍼, 부츠</span></div>
-          <span>→</span>
-        </button>
-        <button class="cat-tile" data-kw="상의 · 반팔 · 니트" type="button">
-          <div><strong>TOPS</strong><span>반팔, 맨투맨, 니트</span></div>
-          <span>→</span>
-        </button>
-        <button class="cat-tile" data-kw="아우터 · 자켓 · 패딩" type="button">
-          <div><strong>OUTER</strong><span>블루종, 자켓, 패딩</span></div>
-          <span>→</span>
-        </button>
-        <button class="cat-tile" data-kw="지갑 · 벨트" type="button">
-          <div><strong>WALLETS &amp; BELTS</strong><span>반지갑, 카드지갑, 벨트</span></div>
-          <span>→</span>
-        </button>
-        <button class="cat-tile" data-kw="모자 · 볼캡 · 잡화" type="button">
-          <div><strong>ACCESSORIES</strong><span>볼캡, 버킷햇, 넥타이</span></div>
-          <span>→</span>
-        </button>
-      </div>
-      <div id="catNotice" class="status-msg" style="margin-top:12px; display:none;"></div>
     </section>
 
     <!-- Brands Directory (Live Google Drive) -->
-    <section id="brandsSection">
-      <div class="sec-head">
-        <h2>BRANDS DIRECTORY (<span id="brandCount">0</span>)</h2>
-        <button class="btn btn-white" id="refreshBtn" type="button" style="height:32px; font-size:11.5px;">드라이브 새로고침</button>
-      </div>
-      <div class="brand-grid" id="brandGrid"></div>
-
-      <div id="brandDetailArea" style="display:none; margin-top:22px;">
+    <section id="brandsSection" class="band band-white">
+      <div class="container">
         <div class="sec-head">
-          <h2 id="selectedBrandTitle">선택한 브랜드</h2>
-          <span id="selectedBrandMeta">품목 선택</span>
+          <div class="sec-title">
+            <span class="sec-kicker">03 — DIRECTORY</span>
+            <h2>BRANDS DIRECTORY (<span id="brandCount">0</span>)</h2>
+          </div>
+          <button class="btn btn-white btn-sm" id="refreshBtn" type="button">드라이브 새로고침</button>
         </div>
-        <div class="sub-pills" id="subPills"></div>
-        <div id="brandProductsWrap"></div>
+        <div class="brand-grid" id="brandGrid"></div>
+
+        <div id="brandDetailArea" style="display:none; margin-top:40px;">
+          <div class="sec-head">
+            <div class="sec-title">
+              <span class="sec-kicker">SELECTED BRAND</span>
+              <h2 id="selectedBrandTitle">선택한 브랜드</h2>
+            </div>
+            <span id="selectedBrandMeta" class="sec-meta">품목 선택</span>
+          </div>
+          <div class="sub-pills" id="subPills"></div>
+          <div id="brandProductsWrap"></div>
+        </div>
       </div>
     </section>
 
     <!-- 26 New Arrivals (Live Google Drive) -->
-    <section id="new26Section">
-      <div class="sec-head">
-        <h2>26 NEW ARRIVALS</h2>
-        <span>구글 드라이브 26년 신상 실시간 연동</span>
+    <section id="new26Section" class="band band-soft">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-title">
+            <span class="sec-kicker">04 — NEW IN</span>
+            <h2>26 NEW ARRIVALS</h2>
+          </div>
+          <span class="sec-meta">구글 드라이브 26년 신상 실시간 연동</span>
+        </div>
+        <div class="product-grid" id="new26Grid"></div>
       </div>
-      <div class="product-grid" id="new26Grid"></div>
     </section>
 
-    <!-- 5-Step Process -->
-    <section id="processSection">
-      <div class="sec-head">
-        <h2>ORDER PROCESS</h2>
-        <span>입금 확인 후 자체 검수를 거쳐 국내배송 발송</span>
-      </div>
-      <div class="process-grid">
-        <div class="proc-card"><span class="proc-num">01</span><strong>제품 문의</strong><p>카톡으로 품명·사진 문의</p></div>
-        <div class="proc-card"><span class="proc-num">02</span><strong>재고 확인</strong><p>실시간 재고·일정 안내</p></div>
-        <div class="proc-card"><span class="proc-num">03</span><strong>발주 진행</strong><p>입금·주문서 확인 후 발주</p></div>
-        <div class="proc-card"><span class="proc-num">04</span><strong>품질 검수</strong><p>풀라벨 및 상태 검수</p></div>
-        <div class="proc-card"><span class="proc-num">05</span><strong>국내 발송</strong><p>영업일 기준 1~4일 도착</p></div>
+    <!-- 5-Step Process (dark band) -->
+    <section id="processSection" class="band band-dark">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-title">
+            <span class="sec-kicker">05 — ORDER PROCESS</span>
+            <h2>ORDER PROCESS</h2>
+          </div>
+          <span class="sec-meta">입금 확인 후 자체 검수를 거쳐 국내배송 발송</span>
+        </div>
+        <div class="process-grid">
+          <div class="proc-card"><span class="proc-num">01</span><strong>제품 문의</strong><p>카톡으로 품명·사진 문의</p></div>
+          <div class="proc-card"><span class="proc-num">02</span><strong>재고 확인</strong><p>실시간 재고·일정 안내</p></div>
+          <div class="proc-card"><span class="proc-num">03</span><strong>발주 진행</strong><p>입금·주문서 확인 후 발주</p></div>
+          <div class="proc-card"><span class="proc-num">04</span><strong>품질 검수</strong><p>풀라벨 및 상태 검수</p></div>
+          <div class="proc-card"><span class="proc-num">05</span><strong>국내 발송</strong><p>영업일 기준 1~4일 도착</p></div>
+        </div>
       </div>
     </section>
 
     <!-- Reviews & Order -->
-    <section class="two-col" id="orderSection">
-      <div class="panel-box">
-        <h3>실시간 후기 &amp; 입금 계좌</h3>
-        <div class="bank-bar">KB증권 259-941-43401 (예금주 강병찬)</div>
-        <ul class="bullet-list">
-          <li>• 7년간 1,000건 이상의 실제 구매 후기 · 단골 및 송장 인증 가능</li>
-          <li>• 주문서 작성 시 단골 전산 등록으로 재구매 시 주소 입력 생략</li>
-          <li>• 카드 할부 결제 가능 / 첫 구매 2개 이상 구매 시 1개 증정</li>
-        </ul>
-        <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
-          <a class="btn btn-black" href="https://docs.google.com/forms/d/1MBqvXNofOqBVXMq8NkXSE97ZzzzTw8kf0wUQ_DVwLDc/viewform" target="_blank" rel="noopener">구글 주문서 작성</a>
-          <a class="btn btn-white" href="https://wirehaired-jury-a7b.notion.site/Review-e366eabae9ad410688ac319882bb4a8b?pvs=4" target="_blank" rel="noopener">노션 후기</a>
-          <a class="btn btn-white" href="https://drive.google.com/drive/folders/1q4gKea_VQ37dBTDo9Bw_JVQNNqLcfqLO?usp=sharing" target="_blank" rel="noopener">드라이브 후기</a>
+    <section id="orderSection" class="band band-white">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-title">
+            <span class="sec-kicker">06 — GUIDE</span>
+            <h2>REVIEWS &amp; ORDER GUIDE</h2>
+          </div>
+          <span class="sec-meta">실시간 후기 · 입금 계좌 · 이용 안내</span>
         </div>
-      </div>
+        <div class="two-col">
+          <div class="panel-box">
+            <h3>실시간 후기 &amp; 입금 계좌</h3>
+            <div class="bank-bar">KB증권 259-941-43401 (예금주 강병찬)</div>
+            <ul class="bullet-list">
+              <li>• 7년간 1,000건 이상의 실제 구매 후기 · 단골 및 송장 인증 가능</li>
+              <li>• 주문서 작성 시 단골 전산 등록으로 재구매 시 주소 입력 생략</li>
+              <li>• 카드 할부 결제 가능 / 첫 구매 2개 이상 구매 시 1개 증정</li>
+            </ul>
+            <div style="margin-top:18px; display:flex; gap:8px; flex-wrap:wrap;">
+              <a class="btn btn-black" href="https://docs.google.com/forms/d/1MBqvXNofOqBVXMq8NkXSE97ZzzzTw8kf0wUQ_DVwLDc/viewform" target="_blank" rel="noopener">구글 주문서 작성</a>
+              <a class="btn btn-white" href="https://wirehaired-jury-a7b.notion.site/Review-e366eabae9ad410688ac319882bb4a8b?pvs=4" target="_blank" rel="noopener">노션 후기</a>
+              <a class="btn btn-white" href="https://drive.google.com/drive/folders/1q4gKea_VQ37dBTDo9Bw_JVQNNqLcfqLO?usp=sharing" target="_blank" rel="noopener">드라이브 후기</a>
+            </div>
+          </div>
 
-      <div class="panel-box">
-        <h3>이용 안내 &amp; 교환 규정</h3>
-        <ul class="bullet-list">
-          <li>• 전 제품 실제 품명이 있으며, 없는 상품도 사진으로 문의 시 소싱해 드립니다.</li>
-          <li>• 단순 변심 교환·환불은 불가하며, 동일 상품 사이즈 교환은 가능합니다.</li>
-          <li>• 하자 발견 시 수령 당일에 꼭 말씀해 주세요.</li>
-          <li>• 출고 후 영업일 기준 1~4일 내 도착합니다. (송장 안내 전 도착 가능)</li>
-          <li>• 주문서 작성 후에는 확인 연락을 한 번 남겨주세요.</li>
-        </ul>
+          <div class="panel-box">
+            <h3>이용 안내 &amp; 교환 규정</h3>
+            <ul class="bullet-list">
+              <li>• 전 제품 실제 품명이 있으며, 없는 상품도 사진으로 문의 시 소싱해 드립니다.</li>
+              <li>• 단순 변심 교환·환불은 불가하며, 동일 상품 사이즈 교환은 가능합니다.</li>
+              <li>• 하자 발견 시 수령 당일에 꼭 말씀해 주세요.</li>
+              <li>• 출고 후 영업일 기준 1~4일 내 도착합니다. (송장 안내 전 도착 가능)</li>
+              <li>• 주문서 작성 후에는 확인 연락을 한 번 남겨주세요.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="mall-footer">
-    <div class="footer-inner">
+    <div class="container footer-inner">
       <div class="footer-col">
         <h4>ORIGIN MARKET</h4>
         <p>단골과 전통이 있는 자사 단독 수입 부티크</p>
@@ -991,7 +1221,7 @@
       </div>
       <div class="footer-col">
         <h4>CUSTOMER CARE</h4>
-        <a href="https://open.kakao.com/o/sLOBkXvd" target="_blank" rel="noopener">24시간 오픈채팅 문의</a>
+        <a href="https://open.kakao.com/o/sM957WUd" target="_blank" rel="noopener">24시간 오픈채팅 문의</a>
         <a href="tel:01029059214">문자 · 전화 010-2905-9214</a>
         <a href="https://docs.google.com/forms/d/1MBqvXNofOqBVXMq8NkXSE97ZzzzTw8kf0wUQ_DVwLDc/viewform" target="_blank" rel="noopener">단골 주문서 작성</a>
       </div>
@@ -1003,6 +1233,10 @@
         <a href="https://linktr.ee/originmarket" target="_blank" rel="noopener">공식 링크트리</a>
       </div>
     </div>
+    <div class="container footer-bottom">
+      <span>© 2026 ORIGIN MARKET. ALL RIGHTS RESERVED.</span>
+      <span>ORIGIN MARKET · PRIVATE BOUTIQUE</span>
+    </div>
   </footer>
 
   <!-- Quick View Modal -->
@@ -1011,11 +1245,11 @@
       <img id="modalImg" class="modal-img" src="" alt="" />
       <div class="modal-body">
         <span id="modalBrand" class="prod-brand"></span>
-        <h3 id="modalTitle" style="font-size:17px; font-weight:800;"></h3>
-        <p style="font-size:13px; color:#555;">모든 제품 가격은 시세에 따라 달라지므로 카카오톡으로 편하게 문의해 주세요. 풀라벨 검수 후 국내배송(1~4일) 출고됩니다.</p>
+        <h3 id="modalTitle" style="font-size:17px; font-weight:800; letter-spacing:-0.02em;"></h3>
+        <p style="font-size:13px; color:#555555; line-height:1.65;">모든 제품 가격은 시세에 따라 달라지므로 카카오톡으로 편하게 문의해 주세요. 풀라벨 검수 후 국내배송(1~4일) 출고됩니다.</p>
         <div class="modal-actions">
-          <a class="btn btn-black" style="height:44px;" href="https://open.kakao.com/o/sLOBkXvd" target="_blank" rel="noopener">카톡으로 가격 문의</a>
-          <a class="btn btn-white" style="height:44px;" href="https://docs.google.com/forms/d/1MBqvXNofOqBVXMq8NkXSE97ZzzzTw8kf0wUQ_DVwLDc/viewform" target="_blank" rel="noopener">단골 주문서 작성</a>
+          <a class="btn btn-black" href="https://open.kakao.com/o/sM957WUd" target="_blank" rel="noopener">카톡으로 가격 문의</a>
+          <a class="btn btn-white" href="https://docs.google.com/forms/d/1MBqvXNofOqBVXMq8NkXSE97ZzzzTw8kf0wUQ_DVwLDc/viewform" target="_blank" rel="noopener">단골 주문서 작성</a>
         </div>
         <button class="modal-close" id="modalClose" type="button">닫기</button>
       </div>
@@ -1049,7 +1283,7 @@
     brandGrid.innerHTML = list.map(b => `
       <button class="brand-chip ${b.id === activeBrandId ? 'active' : ''}" data-id="${b.id}" data-name="${b.name}">
         <span>${b.name}</span>
-        <span>→</span>
+        <span aria-hidden="true">→</span>
       </button>
     `).join('');
     brandGrid.querySelectorAll('.brand-chip').forEach(btn => {
@@ -1177,7 +1411,7 @@
       box.innerHTML = `
         <strong>[${kw}]</strong> 아래 <strong>BRANDS DIRECTORY</strong>에서 브랜드를 선택하시면 해당 품목 폴더가 바로 열립니다.<br />
         찾으시는 제품이 있다면 사진 한 장만 카톡으로 보내주세요.<br /><br />
-        <a class="btn btn-black" href="https://open.kakao.com/o/sLOBkXvd" target="_blank" rel="noopener">카톡으로 ${kw} 문의하기</a>
+        <a class="btn btn-black" href="https://open.kakao.com/o/sM957WUd" target="_blank" rel="noopener">카톡으로 ${kw} 문의하기</a>
       `;
     });
   });
