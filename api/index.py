@@ -4,12 +4,23 @@ import re
 import sqlite3
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from flask import Flask, Response, jsonify, request
 
 app = Flask(__name__)
 
 BRANDS_ROOT_ID = "1HO6BRVUMgfc1pmFQ4nV224b3TVqBGvTr"
 NEW_2026_ID = "1AFX0Q0jv5AwLCitrD8vmwAVpem1ol6U2"
+# 2026-12-22 추가상품(여권지갑·포켓 오거나이저 14종) 루트 폴더
+ADDON_ROOT_ID = "11AMprHADvpmL3GuYSyIh36xBZ1y4rvHL"
+ADDON_LABEL = "여권지갑 추가상품"
+# 브랜드 폴더 ID -> 추가상품 하위 폴더 ID
+ADDON_BRAND_FOLDERS = {
+    "1jFtKD_1E164O_0Qn3rrLeO3PU-6tMQGF": "1zgj5FIijxIjoNpoypOkSfQSVb3bpCQ_3",  # 루이비통
+    "1FtmDbjU635SID9V4PB9GHM738Roz2-oP": "1Ox9VZSYVoj0szcvZG07zQN95ntAXND9Z",  # 발렌시아가
+    "1kYIyEryBVUunwnJ1nT8PNBxhTjja-Wuj": "1bXzcMSPKfgljeMEFx0QJCgtWFtk3Qsba",  # 샤넬(CHANNEL)
+    "14pKFBvJN8u5QE7bh6Ra2R8o9FSqicx3M": "1JKDpfFg1qgphHVGJScDFVAGaN4kGGxOa",  # 고야드(Goyard)
+}
 # Vercel 서버리스 파일시스템은 읽기 전용이므로 캐시 DB는 /tmp 에 둔다.
 DATA_DIR = os.environ.get("DATA_DIR") or ("/tmp" if os.environ.get("VERCEL") else ".")
 DB_PATH = os.path.join(DATA_DIR, "drive_cache.db")
@@ -66,6 +77,36 @@ def fetch_drive_folder(folder_id: str, force: bool = False):
     return data
 
 
+def fetch_addon_items(force: bool = False):
+    """추가상품 루트 폴더 아래 브랜드별 하위 폴더의 사진을 모아 돌려준다."""
+    try:
+        root = fetch_drive_folder(ADDON_ROOT_ID, force=force)
+    except Exception:
+        return []
+    subs = root.get("folders", [])
+    if not subs:
+        return []
+
+    def _one(sf):
+        try:
+            d = fetch_drive_folder(sf["id"], force=force)
+        except Exception:
+            return []
+        return [
+            {"id": f["id"], "name": f["name"], "brand": sf["name"], "addon": True}
+            for f in d.get("files", [])
+        ]
+
+    order = {sid: i for i, sid in enumerate(ADDON_BRAND_FOLDERS.values())}
+    subs = sorted(subs, key=lambda sf: order.get(sf.get("id"), 99))
+
+    items = []
+    with ThreadPoolExecutor(max_workers=5) as ex:
+        for part in ex.map(_one, subs):
+            items.extend(part)
+    return items
+
+
 @app.get("/api/load")
 def load():
     try:
@@ -76,7 +117,11 @@ def load():
         new_items = fetch_drive_folder(NEW_2026_ID)["files"]
     except Exception:
         new_items = []
-    return jsonify(brands=brands, new_items=new_items)
+    # 여권지갑·포켓 오거나이저 추가상품 14종을 26년 신상 앞부분에 함께 노출
+    addon_items = fetch_addon_items()
+    if addon_items:
+        new_items = addon_items + new_items
+    return jsonify(brands=brands, new_items=new_items, addon_root_id=ADDON_ROOT_ID)
 
 
 @app.get("/api/folder/<folder_id>")
@@ -86,7 +131,25 @@ def folder(folder_id):
         return jsonify(error="invalid_id"), 400
     try:
         data = fetch_drive_folder(folder_id, force=force)
-        return jsonify(data)
+        folders = list(data.get("folders", []))
+        files = list(data.get("files", []))
+        # 26년 신상 폴더를 직접 새로고침할 때도 추가상품이 유지되도록 병합
+        if folder_id == NEW_2026_ID:
+            files = fetch_addon_items(force=force) + files
+        # 대표 브랜드 폴더에는 해당 브랜드의 추가상품 하위 폴더를 맨 앞에 병합
+        addon_id = ADDON_BRAND_FOLDERS.get(folder_id)
+        if addon_id:
+            try:
+                addon = fetch_drive_folder(addon_id, force=force)
+                files = list(addon.get("files", [])) + files
+                folders = (
+                    [{"id": addon_id, "name": ADDON_LABEL, "addon": True}]
+                    + [f for f in folders if f.get("id") != addon_id]
+                    + list(addon.get("folders", []))
+                )
+            except Exception:
+                pass
+        return jsonify(folders=folders, files=files)
     except Exception as e:
         return jsonify(folders=[], files=[], error=str(e)), 200
 
