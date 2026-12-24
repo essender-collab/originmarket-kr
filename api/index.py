@@ -39,7 +39,7 @@ DEFAULT_FALLBACK = (
 # knowledge_base.json 내용을 번들에 인라인 포함한다 (Vercel 서버리스 파일 번들 의존 제거).
 # 원본은 같은 폴더의 knowledge_base.json 이며, 수정 시 이 상수를 함께 갱신한다.
 _INLINE_KB_JSON = r'''{
- "kb_version": "2026-12-24.2",
+ "kb_version": "2026-12-24.3",
  "brand_profile": {
   "name": "오리진마켓 (Origin Market)",
   "identity": "대한민국에서 7년 이상 운영해 온 정품 명품 리셀, 중고명품, 자사 단독 수입 부티크",
@@ -836,6 +836,14 @@ _INLINE_KB_JSON = r'''{
    "a": "아크테릭스(Arc'teryx) 의류 4종을 취급합니다. 차콜 플리스 집업 베스트, 블랙 후드 다운 패딩(브라운 지퍼), 올리브 고어텍스 쉘 후드 자켓, 버건디 쉘 후드 자켓입니다. 아크테릭스 베스트, 아크테릭스 패딩, 아크테릭스 쉘 자켓 모두 가격과 재고는 24시간 카카오톡 오픈채팅(https://open.kakao.com/o/sM957WUd)으로 품명과 사진을 보내 문의하시면 안내해 드립니다."
   },
   {
+   "q": "캐나다구스 제품은 어떤 종류가 있나요?",
+   "a": "캐나다구스(Canada Goose) 의류 3종을 취급합니다. 블랙 라벨 유광 블랙 후드 숏패딩, 실버 메탈릭 퍼퍼 패딩, 매트 블랙 후드 다운 자켓입니다. 캐나다구스 블랙라벨, 캐나다구스 패딩, 캐나다구스 숏패딩 모두 가격과 재고는 24시간 카카오톡 오픈채팅(https://open.kakao.com/o/sM957WUd)으로 품명과 사진을 보내 문의하시면 안내해 드립니다."
+  },
+  {
+   "q": "몽클레어 제품은 어떤 종류가 있나요?",
+   "a": "몽클레어(Moncler) 의류 5종을 취급합니다. 퍼 후드 블랙 다운 패딩, 옐로우 후드 배색 블랙 숏패딩, 전면 로고 레터링 블랙 패딩, 더블 지퍼 포켓 블랙 다운 패딩, 유광 블랙 마야 스타일 후드 패딩입니다. 몽클레어 패딩, 몽클레어 숏패딩, 몽클레어 마야 모두 가격과 재고는 24시간 카카오톡 오픈채팅(https://open.kakao.com/o/sM957WUd)으로 품명과 사진을 보내 문의하시면 안내해 드립니다."
+  },
+  {
    "q": "오리진마켓의 공식 채널은 어디인가요?",
    "a": "공식 홈페이지 https://originmarket.kr/, 인스타그램 @originmarket_first, 티스토리 블로그 https://originmarket.tistory.com, 핀터레스트 https://www.pinterest.com/originmarketkr/, 24시간 카카오톡 오픈채팅 https://open.kakao.com/o/sM957WUd 입니다."
   }
@@ -956,6 +964,8 @@ def _live_snapshot_text():
             f_root = ex.submit(fetch_drive_folder, BRANDS_ROOT_ID)
             f_new = ex.submit(fetch_drive_folder, NEW_2026_ID)
             f_arc = ex.submit(fetch_drive_folder, ARCTERYX_CLOTHES_ID)
+            f_cg = ex.submit(fetch_drive_folder, CG_CLOTHES_ID)
+            f_mc = ex.submit(fetch_drive_folder, MC_CLOTHES_ID)
             f_addon = ex.submit(fetch_drive_folder, ADDON_ROOT_ID)
             try:
                 brands = [b.get("name", "") for b in f_root.result().get("folders", []) if b.get("name")]
@@ -968,6 +978,12 @@ def _live_snapshot_text():
             try:
                 arc = [f.get("name", "") for f in f_arc.result().get("files", []) if f.get("name")]
                 new_names = arc + new_names
+            except Exception:
+                pass
+            try:
+                cg_names = [f.get("name", "") for f in f_cg.result().get("files", []) if f.get("name")]
+                mc_names = [f.get("name", "") for f in f_mc.result().get("files", []) if f.get("name")]
+                new_names = cg_names + mc_names + new_names
             except Exception:
                 pass
             try:
@@ -1093,6 +1109,29 @@ ARCTERYX_BRAND_ID = "1i7z99d6EjI6MP9jFM1KYXYuZ-Mi9aHdk"
 ARCTERYX_BRAND_NAME = "아크테릭스(Arc'teryx)"
 ARCTERYX_CLOTHES_ID = "1lDPxlU38Oh298wsMGdWS2kZff5DOouEN"
 ARCTERYX_CLOTHES_NAME = "의류"
+# 2026-12-24 캐나다구스 3종, 몽클레어 5종. 브랜드 루트와 26년 신상에 쓰기 권한이 없어
+# essender@essender.kr 드라이브에 오리진마켓_신규브랜드_캐나다구스_몽클레어 폴더로 두고 병합한다.
+CGMC_ROOT_ID = "14iLK-sUIdnJmuMwUFosogncHYMUF8y4z"
+CG_BRAND_ID = "1ChgLBCSuGbpjw4dTJ-luPrtJk-1TWGr0"
+CG_BRAND_NAME = "캐나다구스(Canada Goose)"
+CG_CLOTHES_ID = "1Q0d8x49-Lgfs1gKWcmCOEDH5RNC0vki0"
+CG_DRIVE_BRAND_ID = "1u6_0oE8HgYBwKfl1OC-MPYlqHCHUWH5R"
+CG_ORDER = [
+    "캐나다구스_블랙라벨_유광_블랙_숏패딩.jpg",
+    "캐나다구스_실버_메탈릭_푸퍼_패딩.jpg",
+    "캐나다구스_매트_블랙_다운_자켓.jpg",
+]
+MC_BRAND_ID = "1-7ipvQMoBkl9hvFlMmSOZHqmBJvp3-cD"
+MC_BRAND_NAME = "몽클레어(Moncler)"
+MC_CLOTHES_ID = "18YWncGKKWAhsbRTqsLfMVm9Xot_yBjFf"
+MC_DRIVE_BRAND_ID = "1ypX3tmD8oT-aLf1Dc7ygWHpERbABJbsS"
+MC_ORDER = [
+    "몽클레어_퍼후드_블랙_다운_패딩.jpg",
+    "몽클레어_옐로우후드_배색_블랙_숏패딩.jpg",
+    "몽클레어_전면로고_레터링_블랙_패딩.jpg",
+    "몽클레어_더블지퍼포켓_블랙_다운_패딩.jpg",
+    "몽클레어_유광_블랙_마야_후드_패딩.jpg",
+]
 # Vercel 서버리스 파일시스템은 읽기 전용이므로 캐시 DB는 /tmp 에 둔다.
 DATA_DIR = os.environ.get("DATA_DIR") or ("/tmp" if os.environ.get("VERCEL") else ".")
 DB_PATH = os.path.join(DATA_DIR, "drive_cache.db")
@@ -1191,6 +1230,30 @@ def fetch_arcteryx_items(force: bool = False):
     ]
 
 
+def fetch_new_brand_items(clothes_id, brand_name, order, force: bool = False):
+    """신규 브랜드 의류 폴더 사진을 정해진 순서로 돌려준다."""
+    try:
+        d = fetch_drive_folder(clothes_id, force=force)
+    except Exception:
+        return []
+    files = list(d.get("files", []))
+    files.sort(key=lambda f: order.index(f["name"]) if f["name"] in order else len(order))
+    return [
+        {"id": f["id"], "name": f["name"], "brand": brand_name, "addon": True}
+        for f in files
+    ]
+
+
+def fetch_cg_items(force: bool = False):
+    """캐나다구스 의류 3종."""
+    return fetch_new_brand_items(CG_CLOTHES_ID, CG_BRAND_NAME, CG_ORDER, force=force)
+
+
+def fetch_moncler_items(force: bool = False):
+    """몽클레어 의류 5종."""
+    return fetch_new_brand_items(MC_CLOTHES_ID, MC_BRAND_NAME, MC_ORDER, force=force)
+
+
 @app.get("/api/load")
 def load():
     try:
@@ -1204,13 +1267,11 @@ def load():
         new_items = fetch_drive_folder(NEW_2026_ID)["files"]
     except Exception:
         new_items = []
-    # 아크테릭스 의류 4종과 여권지갑, 포켓 오거나이저 추가상품 14종을 26년 신상 앞부분에 함께 노출
-    arcteryx_items = fetch_arcteryx_items()
-    if arcteryx_items:
-        new_items = arcteryx_items + new_items
-    addon_items = fetch_addon_items()
-    if addon_items:
-        new_items = addon_items + new_items
+    # 캐나다구스 3종, 몽클레어 5종, 아크테릭스 4종과 여권지갑, 포켓 오거나이저 추가상품 14종을 26년 신상 앞부분에 함께 노출
+    new_brand_items = fetch_cg_items() + fetch_moncler_items()
+    extra_items = new_brand_items + fetch_arcteryx_items() + fetch_addon_items()
+    if extra_items:
+        new_items = extra_items + new_items
     return jsonify(brands=brands, new_items=new_items, addon_root_id=ADDON_ROOT_ID)
 
 
@@ -1223,9 +1284,18 @@ def folder(folder_id):
         data = fetch_drive_folder(folder_id, force=force)
         folders = list(data.get("folders", []))
         files = list(data.get("files", []))
-        # 26년 신상 폴더를 직접 새로고침할 때도 추가상품과 아크테릭스가 유지되도록 병합
+        # 26년 신상 폴더를 직접 새로고침할 때도 추가상품과 아크테릭스, 캐나다구스, 몽클레어가 유지되도록 병합
         if folder_id == NEW_2026_ID:
-            files = fetch_addon_items(force=force) + fetch_arcteryx_items(force=force) + files
+            files = (fetch_cg_items(force=force) + fetch_moncler_items(force=force)
+                     + fetch_arcteryx_items(force=force) + fetch_addon_items(force=force) + files)
+        # 기존 캐나다구스 브랜드 폴더: 신규 의류 3종을 맨 앞에 병합
+        if folder_id == CG_DRIVE_BRAND_ID:
+            files = fetch_cg_items(force=force) + files
+        # 기존 몽클레어 브랜드 폴더: 신규 의류 폴더를 맨 앞에 병합
+        if folder_id == MC_DRIVE_BRAND_ID:
+            files = fetch_moncler_items(force=force) + files
+            folders = ([{"id": MC_CLOTHES_ID, "name": "의류", "addon": True}]
+                       + [f for f in folders if f.get("id") != MC_CLOTHES_ID])
         # 대표 브랜드 폴더에는 해당 브랜드의 추가상품 하위 폴더를 맨 앞에 병합
         addon_id = ADDON_BRAND_FOLDERS.get(folder_id)
         if addon_id:
