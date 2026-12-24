@@ -3135,11 +3135,11 @@
   function omBeacon(payload) {
     try {
       var body = JSON.stringify(payload);
-      if (navigator.sendBeacon) {
-        var ok = navigator.sendBeacon(OM_EP, new Blob([body], { type: 'text/plain;charset=UTF-8' }));
-        if (ok) return;
-      }
-      fetch(OM_EP, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: body }).catch(function () {});
+      try {
+        fetch(OM_EP, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: body }).catch(function () {});
+        return;
+      } catch (e2) {}
+      if (navigator.sendBeacon) navigator.sendBeacon(OM_EP, new Blob([body], { type: 'text/plain;charset=UTF-8' }));
     } catch (e) {}
   }
 
