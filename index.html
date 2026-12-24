@@ -3172,8 +3172,11 @@
   function omLoc(el) {
     try {
       if (el.closest && el.closest('.om-agent-panel')) return 'agent';
-      var sec = el.closest ? el.closest('section[id], header[id], footer[id], div[id]') : null;
+      if (el.closest && el.closest('#modalBackdrop')) return 'product_modal';
+      var sec = el.closest ? el.closest('section[id], header[id], footer[id]') : null;
       if (sec && sec.id) return String(sec.id).slice(0, 40);
+      if (el.closest && el.closest('footer')) return 'footer';
+      if (el.closest && el.closest('header')) return 'header';
     } catch (e) {}
     return 'page';
   }
