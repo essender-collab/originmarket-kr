@@ -3330,6 +3330,9 @@
     send(input.value);
   });
   input.addEventListener('input', updateSendState);
+  if (/[?&]agent=open\b/.test(window.location.search) || window.location.hash === '#agent') {
+    openPanel();
+  }
   updateSendState();
 })();
 </script>
