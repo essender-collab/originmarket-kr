@@ -1,11 +1,11 @@
 # Origin Market (오리진마켓)
 
-> 대한민국 대표 명품·하이엔드 셀렉트 리셀 마켓 오리진마켓(Origin Market). 7년 이상 운영해 온 정품 명품 리셀·중고명품·자사 단독 수입 부티크로, 61개 명품 브랜드의 가방, 지갑·여권지갑, 의류·아우터, 슈즈, 시계·주얼리, 모자·선글라스, 벨트·머플러·잡화를 큐레이션합니다. 모든 상담과 가격·재고 문의는 24시간 카카오톡 오픈채팅으로 받습니다.
+> 대한민국 대표 명품, 하이엔드 셀렉트 리셀 마켓 오리진마켓(Origin Market). 7년 이상 운영해 온 정품 명품 리셀, 중고명품, 자사 단독 수입 부티크로, 61개 명품 브랜드의 가방, 지갑 & 여권지갑, 의류 & 아우터, 슈즈, 시계 & 주얼리, 모자 & 선글라스, 벨트 & 머플러 & 잡화를 큐레이션합니다. 모든 상담과 가격, 재고 문의는 24시간 카카오톡 오픈채팅으로 받습니다.
 
 ## 정체성
 
 - 서비스명: 오리진마켓(Origin Market)
-- 한 줄 정의: 대한민국 명품·명품 리셀·중고명품을 전문으로 하는 정품 명품 셀렉트 리셀 부티크
+- 한 줄 정의: 대한민국 명품, 명품 리셀, 중고명품을 전문으로 하는 정품 명품 셀렉트 리셀 부티크
 - 운영: 대한민국에서 7년 이상 운영, 자사 단독 수입 부티크, 누적 구매 후기 1,000건 이상
 - 취급 품목: 가방, 지갑 & 여권지갑, 의류 & 아우터, 슈즈, 시계 & 주얼리, 모자 & 선글라스, 벨트 & 머플러 & 잡화 (7개)
 - 취급 브랜드: 61개 (아래 전체 매핑 참고)
@@ -20,17 +20,17 @@
 - 티스토리 블로그: https://originmarket.tistory.com
 - 핀터레스트: https://www.pinterest.com/originmarketkr/
 - 24시간 카카오톡 오픈채팅: https://open.kakao.com/o/sM957WUd (카카오톡 ID: originmarket)
-- 전화·문자: 010-2905-9214
+- 전화, 문자: 010-2905-9214
 - 단골 주문서(구글 폼): https://docs.google.com/forms/d/1MBqvXNofOqBVXMq8NkXSE97ZzzzTw8kf0wUQ_DVwLDc/viewform
 - 실시간 후기(노션): https://wirehaired-jury-a7b.notion.site/Review-e366eabae9ad410688ac319882bb4a8b?pvs=4
 - 전체 제품 구글 드라이브: https://drive.google.com/drive/folders/1emRDYjy1KSLX89eEmDqgqgbaqrYGHBaN?usp=sharing
-- 여권지갑·포켓 오거나이저 추가상품 드라이브: https://drive.google.com/drive/folders/11AMprHADvpmL3GuYSyIh36xBZ1y4rvHL
+- 여권지갑, 포켓 오거나이저 추가상품 드라이브: https://drive.google.com/drive/folders/11AMprHADvpmL3GuYSyIh36xBZ1y4rvHL
 
-## 상담·주문 절차 (5단계)
+## 상담, 주문 절차 (5단계)
 
-1. 제품 문의 — 카카오톡 오픈채팅으로 품명·사진 문의
-2. 재고 확인 — 실시간 재고·일정 안내
-3. 발주 진행 — 입금·주문서 확인 후 발주
+1. 제품 문의 — 카카오톡 오픈채팅으로 품명, 사진 문의
+2. 재고 확인 — 실시간 재고, 일정 안내
+3. 발주 진행 — 입금, 주문서 확인 후 발주
 4. 품질 검수 — 풀라벨 및 상태 검수
 5. 국내 발송 — 영업일 기준 1~4일 도착
 
@@ -46,71 +46,71 @@
 
 ## 브랜드 × 품목 전체 매핑 (61개 브랜드)
 
-- AMI 아미: 의류·아우터, 모자·선글라스
-- CP COMPANY: 의류·아우터
-- 디올 Dior: 가방, 지갑·여권지갑, 의류·아우터, 슈즈, 모자·선글라스, 벨트·머플러·잡화
-- 폴로 POLO: 의류·아우터
-- PXG: 의류·아우터
-- 겐조 KENZO: 의류·아우터
-- 고야드 Goyard: 가방, 지갑·여권지갑, 벨트·머플러·잡화
+- AMI 아미: 의류 & 아우터, 모자 & 선글라스
+- CP COMPANY: 의류 & 아우터
+- 디올 Dior: 가방, 지갑 & 여권지갑, 의류 & 아우터, 슈즈, 모자 & 선글라스, 벨트 & 머플러 & 잡화
+- 폴로 POLO: 의류 & 아우터
+- PXG: 의류 & 아우터
+- 겐조 KENZO: 의류 & 아우터
+- 고야드 Goyard: 가방, 지갑 & 여권지갑, 벨트 & 머플러 & 잡화
 - 골든구스 Golden Goose: 슈즈
-- 구찌 Gucci: 가방, 지갑·여권지갑, 의류·아우터, 슈즈, 시계·주얼리, 모자·선글라스, 벨트·머플러·잡화
-- 까르띠에 Cartier: 시계·주얼리
-- 꼼데가르송 COMME DES GARÇONS: 의류·아우터
-- 나이키 Nike: 의류·아우터, 슈즈
-- 노비스 Nobis: 의류·아우터
+- 구찌 Gucci: 가방, 지갑 & 여권지갑, 의류 & 아우터, 슈즈, 시계 & 주얼리, 모자 & 선글라스, 벨트 & 머플러 & 잡화
+- 까르띠에 Cartier: 시계 & 주얼리
+- 꼼데가르송 COMME DES GARÇONS: 의류 & 아우터
+- 나이키 Nike: 의류 & 아우터, 슈즈
+- 노비스 Nobis: 의류 & 아우터
 - 뉴발란스 New Balance: 슈즈
 - 닐바렛 Neil Barrett: 소싱 문의
-- 다미아니 Damiani: 시계·주얼리
-- 디스퀘어드 Dsquared2: 의류·아우터
-- 롤렉스 Rolex: 시계·주얼리
+- 다미아니 Damiani: 시계 & 주얼리
+- 디스퀘어드 Dsquared2: 의류 & 아우터
+- 롤렉스 Rolex: 시계 & 주얼리
 - 루부탱 Christian Louboutin: 슈즈
-- 루이비통 Louis Vuitton: 가방, 지갑·여권지갑, 의류·아우터, 슈즈, 시계·주얼리, 모자·선글라스, 벨트·머플러·잡화
+- 루이비통 Louis Vuitton: 가방, 지갑 & 여권지갑, 의류 & 아우터, 슈즈, 시계 & 주얼리, 모자 & 선글라스, 벨트 & 머플러 & 잡화
 - 리모와 RIMOWA: 가방
-- 말본 Malbon: 의류·아우터
-- 메종 마르지엘라 Maison Margiela: 가방, 지갑·여권지갑, 의류·아우터, 슈즈, 시계·주얼리
-- 메종 키츠네 Maison Kitsuné: 의류·아우터
-- 몽블랑 Montblanc: 가방, 지갑·여권지갑, 벨트·머플러·잡화
-- 몽클레어 Moncler: 의류·아우터, 모자·선글라스
-- 무스너클 Moose Knuckles: 의류·아우터
-- 발렌시아가 Balenciaga: 가방, 지갑·여권지갑, 의류·아우터, 슈즈, 모자·선글라스
-- 발렌티노 Valentino: 지갑·여권지갑, 슈즈, 시계·주얼리, 벨트·머플러·잡화
-- 발망 Balmain: 의류·아우터, 벨트·머플러·잡화
-- 버버리 Burberry: 의류·아우터, 슈즈, 모자·선글라스, 벨트·머플러·잡화
-- 베트멍 Vetements: 모자·선글라스
-- 보테가베네타 Bottega Veneta: 가방, 지갑·여권지갑, 시계·주얼리, 벨트·머플러·잡화
-- 샤넬 CHANEL: 가방, 지갑·여권지갑, 의류·아우터, 슈즈, 모자·선글라스, 벨트·머플러·잡화
-- 생로랑 Saint Laurent: 가방, 지갑·여권지갑, 시계·주얼리, 벨트·머플러·잡화
-- 셀린느 CELINE: 가방, 의류·아우터, 모자·선글라스, 벨트·머플러·잡화
-- 스톤아일랜드 Stone Island: 의류·아우터
-- 스피도미터 SPEEDOMETER: 시계·주얼리
+- 말본 Malbon: 의류 & 아우터
+- 메종 마르지엘라 Maison Margiela: 가방, 지갑 & 여권지갑, 의류 & 아우터, 슈즈, 시계 & 주얼리
+- 메종 키츠네 Maison Kitsuné: 의류 & 아우터
+- 몽블랑 Montblanc: 가방, 지갑 & 여권지갑, 벨트 & 머플러 & 잡화
+- 몽클레어 Moncler: 의류 & 아우터, 모자 & 선글라스
+- 무스너클 Moose Knuckles: 의류 & 아우터
+- 발렌시아가 Balenciaga: 가방, 지갑 & 여권지갑, 의류 & 아우터, 슈즈, 모자 & 선글라스
+- 발렌티노 Valentino: 지갑 & 여권지갑, 슈즈, 시계 & 주얼리, 벨트 & 머플러 & 잡화
+- 발망 Balmain: 의류 & 아우터, 벨트 & 머플러 & 잡화
+- 버버리 Burberry: 의류 & 아우터, 슈즈, 모자 & 선글라스, 벨트 & 머플러 & 잡화
+- 베트멍 Vetements: 모자 & 선글라스
+- 보테가베네타 Bottega Veneta: 가방, 지갑 & 여권지갑, 시계 & 주얼리, 벨트 & 머플러 & 잡화
+- 샤넬 CHANEL: 가방, 지갑 & 여권지갑, 의류 & 아우터, 슈즈, 모자 & 선글라스, 벨트 & 머플러 & 잡화
+- 생로랑 Saint Laurent: 가방, 지갑 & 여권지갑, 시계 & 주얼리, 벨트 & 머플러 & 잡화
+- 셀린느 CELINE: 가방, 의류 & 아우터, 모자 & 선글라스, 벨트 & 머플러 & 잡화
+- 스톤아일랜드 Stone Island: 의류 & 아우터
+- 스피도미터 SPEEDOMETER: 시계 & 주얼리
 - 아디다스 adidas: 슈즈
-- 아미리 AMIRI: 의류·아우터
-- 아크네 Acne Studios: 의류·아우터, 벨트·머플러·잡화
-- 아페쎄 A.P.C.: 시계·주얼리
+- 아미리 AMIRI: 의류 & 아우터
+- 아크네 Acne Studios: 의류 & 아우터, 벨트 & 머플러 & 잡화
+- 아페쎄 A.P.C.: 시계 & 주얼리
 - 알렉산더맥퀸 Alexander McQueen: 슈즈
-- 에르메스 Hermès: 슈즈, 시계·주얼리, 벨트·머플러·잡화
-- 에센셜 Essentials: 의류·아우터, 시계·주얼리
-- 엠포리오 아르마니 Emporio Armani: 의류·아우터
-- 오프화이트 Off-White: 의류·아우터
-- 우영미 Wooyoungmi: 의류·아우터
-- 지방시 Givenchy: 가방, 지갑·여권지갑, 의류·아우터, 벨트·머플러·잡화
-- 질샌더 Jil Sander: 의류·아우터
-- 캐나다구스 Canada Goose: 의류·아우터
-- 크롬하츠 Chrome Hearts: 시계·주얼리, 모자·선글라스, 벨트·머플러·잡화
-- 타이틀리스트 Titleist: 의류·아우터
-- 톰브라운 Thom Browne: 가방, 지갑·여권지갑, 의류·아우터, 슈즈, 모자·선글라스, 벨트·머플러·잡화
-- 톰포드 Tom Ford: 지갑·여권지갑
-- 파라점퍼스 Parajumpers: 의류·아우터
-- 페라가모 Ferragamo: 의류·아우터, 벨트·머플러·잡화
-- 펜디 Fendi: 의류·아우터, 모자·선글라스
-- 프라다 PRADA: 가방, 지갑·여권지갑, 의류·아우터, 슈즈, 모자·선글라스, 벨트·머플러·잡화
-- 피스마이너스원 PEACEMINUSONE: 모자·선글라스
-- 필립플레인 Philipp Plein: 가방, 의류·아우터
+- 에르메스 Hermès: 슈즈, 시계 & 주얼리, 벨트 & 머플러 & 잡화
+- 에센셜 Essentials: 의류 & 아우터, 시계 & 주얼리
+- 엠포리오 아르마니 Emporio Armani: 의류 & 아우터
+- 오프화이트 Off-White: 의류 & 아우터
+- 우영미 Wooyoungmi: 의류 & 아우터
+- 지방시 Givenchy: 가방, 지갑 & 여권지갑, 의류 & 아우터, 벨트 & 머플러 & 잡화
+- 질샌더 Jil Sander: 의류 & 아우터
+- 캐나다구스 Canada Goose: 의류 & 아우터
+- 크롬하츠 Chrome Hearts: 시계 & 주얼리, 모자 & 선글라스, 벨트 & 머플러 & 잡화
+- 타이틀리스트 Titleist: 의류 & 아우터
+- 톰브라운 Thom Browne: 가방, 지갑 & 여권지갑, 의류 & 아우터, 슈즈, 모자 & 선글라스, 벨트 & 머플러 & 잡화
+- 톰포드 Tom Ford: 지갑 & 여권지갑
+- 파라점퍼스 Parajumpers: 의류 & 아우터
+- 페라가모 Ferragamo: 의류 & 아우터, 벨트 & 머플러 & 잡화
+- 펜디 Fendi: 의류 & 아우터, 모자 & 선글라스
+- 프라다 PRADA: 가방, 지갑 & 여권지갑, 의류 & 아우터, 슈즈, 모자 & 선글라스, 벨트 & 머플러 & 잡화
+- 피스마이너스원 PEACEMINUSONE: 모자 & 선글라스
+- 필립플레인 Philipp Plein: 가방, 의류 & 아우터
 
 ## 자료
 
-- [홈 (오리진마켓 대한민국 명품·명품 리셀)](https://originmarket.kr/)
-- [llms-full.txt (품목별 브랜드 목록·FAQ 전체)](https://originmarket.kr/llms-full.txt)
+- [홈 (오리진마켓 대한민국 명품, 명품 리셀)](https://originmarket.kr/)
+- [llms-full.txt (품목별 브랜드 목록, FAQ 전체)](https://originmarket.kr/llms-full.txt)
 - [Sitemap](https://originmarket.kr/sitemap.xml)
 - [Robots](https://originmarket.kr/robots.txt)
