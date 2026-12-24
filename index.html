@@ -99,7 +99,9 @@
   .band-dark + .band,
   .band + .band-dark { border-top-color: transparent; }
 
-  #curatedSection, #itemsSection, #brandsSection, #brandDetailArea,
+  #new { display: block; height: 0; }
+
+  #new, #curatedSection, #itemsSection, #brandsSection, #brandDetailArea,
   #new26Section, #processSection, #orderSection, #faqSection, #directorySection {
     scroll-margin-top: 122px;
   }
@@ -282,8 +284,57 @@
   .hero {
     background: #000000;
     color: #FFFFFF;
-    padding: 64px 0 0;
+    padding: 0;
     border-bottom: 1px solid #1A1A1A;
+  }
+
+  /* 2a. Hero motto strip — 7년+ 전통 & 1,000+ 후기, 79+ 브랜드 & 1~4일 국내 직발송 */
+  .hero-motto {
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .hero-motto-inner {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+
+  .hero-motto-kicker {
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    line-height: 1.4;
+    color: #9A9A9A;
+    white-space: nowrap;
+  }
+
+  .hero-motto-lines {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 4px 40px;
+    min-width: 0;
+  }
+
+  .hero-motto-line {
+    font-size: clamp(20px, 2.05vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    color: #FFFFFF;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-motto-amp {
+    font-weight: 500;
+    color: #8F8F8F;
+    margin: 0 0.1em;
   }
 
   .hero-grid {
@@ -291,15 +342,8 @@
     grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.86fr);
     gap: 48px;
     align-items: center;
+    padding-top: 52px;
     padding-bottom: 56px;
-  }
-
-  .hero-eyebrow {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    color: #9A9A9A;
-    margin-bottom: 22px;
   }
 
   .hero-left h1 {
@@ -1518,10 +1562,26 @@
 
   /* Responsive */
   @media (max-width: 900px) {
-    .hero { padding-top: 52px; }
+    .hero-motto-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+    .hero-motto-kicker { white-space: normal; }
+    .hero-motto-lines {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 3px;
+      width: 100%;
+    }
+    .hero-motto-line { font-size: clamp(17px, 4.5vw, 24px); white-space: normal; }
     .hero-grid {
       grid-template-columns: 1fr;
       gap: 36px;
+      padding-top: 34px;
       padding-bottom: 44px;
     }
     .hero-left h1 { font-size: clamp(34px, 9vw, 56px); }
@@ -1563,12 +1623,12 @@
     }
     .sec-head .sec-meta,
     .sec-head > span { text-align: left; }
-    .hero { padding-top: 44px; }
+    .hero-motto-inner { padding-top: 14px; padding-bottom: 14px; }
     .hero-desc { font-size: 14px; }
-    .hero-grid { padding-bottom: 36px; }
+    .hero-grid { padding-top: 28px; padding-bottom: 36px; }
     .hero-pictos { padding-bottom: 36px; }
     .showcase-title { font-size: 12.5px; }
-    #curatedSection, #itemsSection, #brandsSection, #brandDetailArea,
+    #new, #curatedSection, #itemsSection, #brandsSection, #brandDetailArea,
     #new26Section, #processSection, #orderSection, #faqSection, #directorySection {
       scroll-margin-top: 176px;
     }
@@ -1631,9 +1691,17 @@
   <main id="top">
     <!-- Editorial Hero -->
     <section class="hero">
+      <div class="hero-motto" role="note" aria-label="오리진마켓 모토">
+        <div class="container hero-motto-inner">
+          <p class="hero-motto-kicker">SINCE 2019, PRIVATE LUXURY BOUTIQUE</p>
+          <div class="hero-motto-lines">
+            <p class="hero-motto-line">7년+ 전통 <span class="hero-motto-amp">&amp;</span> 1,000+ 후기</p>
+            <p class="hero-motto-line">79+ 브랜드 <span class="hero-motto-amp">&amp;</span> 1~4일 국내 직발송</p>
+          </div>
+        </div>
+      </div>
       <div class="container hero-grid">
         <div class="hero-left">
-          <p class="hero-eyebrow">SEVEN YEARS, 1,000+ VERIFIED REVIEWS</p>
           <h1>단골과 전통으로<br />이어온 자사 단독<br />수입 부티크</h1>
           <p class="hero-desc">루이비통, 샤넬, 디올, 구찌, 프라다, 에르메스, 생로랑, 고야드, 발렌시아가, 몽클레어 등 79개+ 브랜드의 명품 리셀, 중고명품을 다루는 오리진마켓입니다. 전체 브랜드와 신상 제품이 구글 드라이브와 실시간으로 연동되며, 모든 제품 가격은 시세에 따라 달라지므로 카카오톡으로 편하게 문의해 주세요.</p>
           <div class="hero-actions">
@@ -1856,6 +1924,7 @@
 
     <!-- 26 New Arrivals (Live Google Drive) -->
     <section id="new26Section" class="band band-soft">
+      <span id="new" aria-hidden="true"></span>
       <div class="container">
         <div class="sec-head">
           <div class="sec-title">
