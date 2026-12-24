@@ -1654,7 +1654,7 @@
     line-height: 1;
     text-decoration: none;
     white-space: nowrap;
-    transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
   }
 
   .fast-inquiry svg {
@@ -1678,7 +1678,20 @@
       height: 44px;
       padding: 0 16px 0 12px;
       font-size: 12.5px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, opacity 0.28s ease, transform 0.28s ease, visibility 0s linear 0.28s;
     }
+    .fast-inquiry.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, opacity 0.28s ease, transform 0.28s ease, visibility 0s linear 0s;
+    }
+    .fast-inquiry.is-visible:active { transform: scale(0.97); }
   }
 </style>
 </head>
@@ -3310,6 +3323,48 @@
   <span>가장 빠른 문의</span>
 </a>
 <!-- FAST INQUIRY END -->
+<!-- FAST INQUIRY VISIBILITY START -->
+<script>
+(function () {
+  var btn = document.querySelector('.fast-inquiry');
+  var cta = document.querySelector('.hero-actions');
+  if (!btn || !cta) return;
+  var mq = window.matchMedia('(max-width: 640px)');
+  var ticking = false;
+  function update() {
+    ticking = false;
+    if (!mq.matches) {
+      btn.classList.remove('is-visible');
+      btn.removeAttribute('aria-hidden');
+      btn.removeAttribute('tabindex');
+      return;
+    }
+    var rect = cta.getBoundingClientRect();
+    var show = window.scrollY > 240 || rect.bottom <= 0;
+    btn.classList.toggle('is-visible', show);
+    if (show) {
+      btn.removeAttribute('aria-hidden');
+      btn.removeAttribute('tabindex');
+    } else {
+      btn.setAttribute('aria-hidden', 'true');
+      btn.setAttribute('tabindex', '-1');
+    }
+  }
+  function schedule() {
+    if (ticking) return;
+    ticking = true;
+    if (window.requestAnimationFrame) window.requestAnimationFrame(update);
+    else update();
+  }
+  if (mq.addEventListener) mq.addEventListener('change', schedule);
+  else if (mq.addListener) mq.addListener(schedule);
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', schedule);
+  update();
+})();
+</script>
+<!-- FAST INQUIRY VISIBILITY END -->
 <!-- AGENT START -->
 <div id="omAgentRoot" data-state="closed">
   <div class="om-agent-backdrop" id="omAgentBackdrop" aria-hidden="true"></div>
