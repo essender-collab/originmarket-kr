@@ -8,6 +8,15 @@
 <meta name="keywords" content="오리진마켓, Origin Market, 대한민국 명품, 명품 리셀, 중고명품, 정품 명품, 명품 부티크, 명품 셀렉트샵, 루이비통, 샤넬, 디올, 구찌, 프라다, 에르메스, 생로랑, 고야드, 발렌시아가, 몽클레어, 보테가베네타, 셀린느, 까르띠에, 롤렉스, 톰브라운, 버버리, 명품 가방, 명품 지갑, 명품 여권지갑, 명품 패딩, 명품 아우터, 명품 슈즈, 명품 시계, 명품 주얼리, 명품 머플러, 명품 벨트, 루이비통 가방, 샤넬 가방, 구찌 가방, 디올 가방, 프라다 가방, 에르메스 가방, 몽클레어 패딩, 캐나다구스 패딩, 루이비통 여권지갑, 샤넬 여권지갑, 고야드 여권지갑, 에르메스 벨트, 롤렉스 시계, 까르띠에 시계, 아크테릭스, Arc'teryx, 아크테릭스 베스트, 아크테릭스 패딩, 아크테릭스 쉘 자켓, 아크테릭스 플리스, 아크테릭스 고어텍스, 아크테릭스 자켓" />
 <link rel="canonical" href="https://originmarket.kr/" />
 <meta name="p:domain_verify" content="2b7af5d036e0e9925a533edb36d779bf"/>
+<!-- GA4 START (오리진마켓 표준 gtag.js, 고객 화면 비공개) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EEJPY4EZR4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-EEJPY4EZR4');
+</script>
+<!-- GA4 END -->
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Origin Market" />
@@ -3076,6 +3085,129 @@
 @media print { #omAgentRoot { display: none !important; } }
 /* AGENT CSS END */
 </style>
+<!-- ANALYTICS START — 오리진마켓 자체 경량 방문, 클릭 집계 (GA4와 병행, 고객 화면 비공개) -->
+<script>
+(function () {
+  var OM_EP = 'api/track';
+
+  function omStore(kind, key, val) {
+    try {
+      var s = window[kind];
+      if (val === undefined) return s.getItem(key);
+      s.setItem(key, val);
+    } catch (e) {}
+    return null;
+  }
+
+  function omVid() {
+    var v = omStore('localStorage', 'om_vid');
+    if (!v) {
+      v = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      omStore('localStorage', 'om_vid', v);
+    }
+    return v;
+  }
+
+  function omRefSource() {
+    var ref = '';
+    try { ref = document.referrer || ''; } catch (e) {}
+    if (!ref) return 'direct';
+    var host = '';
+    try { host = new URL(ref).hostname.toLowerCase(); } catch (e) {}
+    if (!host) return 'direct';
+    if (host.indexOf('originmarket.kr') !== -1) return 'internal';
+    if (host.indexOf('google.') !== -1) return 'google';
+    if (host.indexOf('naver.') !== -1) return 'naver';
+    if (host.indexOf('daum.') !== -1) return 'daum';
+    if (host.indexOf('bing.') !== -1) return 'bing';
+    if (host.indexOf('instagram.') !== -1) return 'instagram';
+    if (host.indexOf('tistory.') !== -1) return 'tistory';
+    if (host.indexOf('pinterest.') !== -1) return 'pinterest';
+    if (host.indexOf('kakao.') !== -1 || host.indexOf('kakaotalk.') !== -1) return 'kakao';
+    if (host.indexOf('threads.') !== -1) return 'threads';
+    if (host.indexOf('facebook.') !== -1 || host === 'fb.me') return 'facebook';
+    if (host.indexOf('youtube.') !== -1 || host === 'youtu.be') return 'youtube';
+    if (host.indexOf('twitter.') !== -1 || host === 'x.com' || host === 't.co') return 'x';
+    if (host.indexOf('nate.') !== -1) return 'nate';
+    return 'other';
+  }
+
+  function omBeacon(payload) {
+    try {
+      var body = JSON.stringify(payload);
+      if (navigator.sendBeacon) {
+        var ok = navigator.sendBeacon(OM_EP, new Blob([body], { type: 'text/plain;charset=UTF-8' }));
+        if (ok) return;
+      }
+      fetch(OM_EP, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: body }).catch(function () {});
+    } catch (e) {}
+  }
+
+  var omSrcSent = false;
+  function omSourceField() {
+    if (omSrcSent) return '';
+    if (omStore('sessionStorage', 'om_src') === '1') return '';
+    omStore('sessionStorage', 'om_src', '1');
+    omSrcSent = true;
+    return omRefSource();
+  }
+
+  function omPath() {
+    try { return (location.pathname || '/').slice(0, 80); } catch (e) { return '/'; }
+  }
+
+  window.omTrack = function (name, params, detail) {
+    params = params || {};
+    try { gtag('event', name, params); } catch (e) {}
+    omBeacon({ e: 'event', ev: String(name || '').slice(0, 40), d: detail ? String(detail).slice(0, 40) : '', p: omPath(), v: omVid() });
+  };
+
+  function omPageview() {
+    var src = omSourceField();
+    var payload = { e: 'pageview', p: omPath(), v: omVid() };
+    if (src) payload.src = src;
+    omBeacon(payload);
+  }
+
+  function omLoc(el) {
+    try {
+      if (el.closest && el.closest('.om-agent-panel')) return 'agent';
+      var sec = el.closest ? el.closest('section[id], header[id], footer[id], div[id]') : null;
+      if (sec && sec.id) return String(sec.id).slice(0, 40);
+    } catch (e) {}
+    return 'page';
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var a = t.closest('a[href]');
+    if (a && String(a.href || '').indexOf('open.kakao.com/o/sM957WUd') !== -1) {
+      var loc = omLoc(a);
+      window.omTrack('kakao_openchat_click', { link_location: loc }, loc);
+    }
+    var tile = t.closest('.cat-tile');
+    if (tile) {
+      var kw = tile.getAttribute('data-kw') || '';
+      window.omTrack('category_click', { kind: 'category', name: kw.slice(0, 40) }, kw);
+    }
+    var chip = t.closest('.brand-chip');
+    if (chip) {
+      var bn = chip.getAttribute('data-name') || '';
+      window.omTrack('category_click', { kind: 'brand', name: bn.slice(0, 40) }, bn);
+    }
+    var prod = t.closest('.prod-card, .curated-item');
+    if (prod) {
+      var pn = prod.getAttribute('data-name') || prod.getAttribute('data-brand') || '';
+      window.omTrack('inquiry_click', { kind: 'product', name: pn.slice(0, 40) }, pn);
+    }
+  }, true);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', omPageview);
+  else omPageview();
+})();
+</script>
+<!-- ANALYTICS END -->
 <!-- AGENT START -->
 <div id="omAgentRoot" data-state="closed">
   <div class="om-agent-backdrop" id="omAgentBackdrop" aria-hidden="true"></div>
@@ -3286,6 +3418,7 @@
     if (!msg || busy) return;
     var labelForThis = usedLabel;
     usedLabel = null;
+    if (window.omTrack) window.omTrack('agent_message_send', { via: labelForThis ? 'chip' : 'input' }, labelForThis || 'input');
     busy = true;
     input.value = '';
     updateSendState();
@@ -3323,9 +3456,11 @@
   }
 
   function openPanel() {
+    var omWasClosed = root.getAttribute('data-state') !== 'open';
     root.setAttribute('data-state', 'open');
     launcher.setAttribute('aria-expanded', 'true');
     panel.setAttribute('aria-hidden', 'false');
+    if (omWasClosed && window.omTrack) window.omTrack('agent_open', {});
     if (!welcomed) {
       welcomed = true;
       addBubble('ai', WELCOME);
