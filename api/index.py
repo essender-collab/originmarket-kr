@@ -1288,6 +1288,11 @@ def folder(folder_id):
         if folder_id == NEW_2026_ID:
             files = (fetch_cg_items(force=force) + fetch_moncler_items(force=force)
                      + fetch_arcteryx_items(force=force) + fetch_addon_items(force=force) + files)
+        # 신규 의류 폴더 자체를 열 때도 정해진 순서로 정렬
+        if folder_id == CG_CLOTHES_ID:
+            files.sort(key=lambda f: CG_ORDER.index(f.get("name")) if f.get("name") in CG_ORDER else len(CG_ORDER))
+        if folder_id == MC_CLOTHES_ID:
+            files.sort(key=lambda f: MC_ORDER.index(f.get("name")) if f.get("name") in MC_ORDER else len(MC_ORDER))
         # 기존 캐나다구스 브랜드 폴더: 신규 의류 3종을 맨 앞에 병합
         if folder_id == CG_DRIVE_BRAND_ID:
             files = fetch_cg_items(force=force) + files
