@@ -1,3 +1,4 @@
+import hmac
 import json
 import os
 import re
@@ -6,6 +7,7 @@ import threading
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 from flask import Flask, Response, jsonify, request
 
 app = Flask(__name__)
@@ -1293,3 +1295,217 @@ def chat():
     except Exception as e:
         app.logger.warning("chat_upstream_error: %s", type(e).__name__)
         return jsonify(ok=False, reply=fallback_error, kb_version=KB_VERSION), 200
+
+
+# ---------------------------------------------------------------------------
+# 방문자, 클릭 실시간 경량 집계 (/api/track, /api/stats) — GA4와 병행
+# 저장소: Upstash Redis REST (무료 티어). 환경변수 UPSTASH_REDIS_REST_URL,
+# UPSTASH_REDIS_REST_TOKEN, ORIGINMARKET_STATS_KEY.
+# ---------------------------------------------------------------------------
+KST = timezone(timedelta(hours=9))
+UPSTASH_URL = os.environ.get("UPSTASH_REDIS_REST_URL", "").rstrip("/")
+UPSTASH_TOKEN = os.environ.get("UPSTASH_REDIS_REST_TOKEN", "")
+STATS_KEY = os.environ.get("ORIGINMARKET_STATS_KEY", "")
+TRACK_EVENTS = (
+    "kakao_openchat_click",
+    "agent_open",
+    "agent_message_send",
+    "category_click",
+    "inquiry_click",
+)
+TRACK_SOURCES = (
+    "direct",
+    "google",
+    "naver",
+    "daum",
+    "bing",
+    "instagram",
+    "tistory",
+    "pinterest",
+    "kakao",
+    "threads",
+    "facebook",
+    "youtube",
+    "x",
+    "nate",
+    "other",
+)
+TRACK_TTL = 60 * 60 * 24 * 120  # 120일 보관
+_BOT_RE = re.compile(
+    r"(bot|crawler|spider|slurp|bingpreview|facebookexternalhit|embedly|headless|lighthouse|curl/|wget|python-urllib)",
+    re.I,
+)
+
+
+def _as_int(val, default=0):
+    try:
+        return int(val)
+    except Exception:
+        return default
+
+
+def _as_map(val):
+    """HGETALL 결과를 {field: int} 로 정규화한다."""
+    if isinstance(val, dict):
+        return {str(k): _as_int(v) for k, v in val.items()}
+    if isinstance(val, list):
+        out = {}
+        for i in range(0, len(val) - 1, 2):
+            out[str(val[i])] = _as_int(val[i + 1])
+        return out
+    return {}
+
+
+def _redis(commands):
+    """Upstash Redis REST pipeline 호출. 결과 리스트를 돌려준다."""
+    if not UPSTASH_URL or not UPSTASH_TOKEN:
+        raise RuntimeError("stats_store_not_configured")
+    data = json.dumps(commands, separators=(",", ":")).encode("utf-8")
+    req = urllib.request.Request(
+        UPSTASH_URL + "/pipeline",
+        data=data,
+        headers={
+            "Authorization": "Bearer " + UPSTASH_TOKEN,
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=5) as r:
+        out = json.loads(r.read().decode("utf-8"))
+    if isinstance(out, dict) and out.get("error"):
+        raise RuntimeError("redis_error")
+    results = []
+    for item in out if isinstance(out, list) else []:
+        if isinstance(item, dict) and item.get("error"):
+            raise RuntimeError("redis_error")
+        results.append(item.get("result") if isinstance(item, dict) else item)
+    return results
+
+
+@app.route("/api/track", methods=["POST", "OPTIONS"])
+def track():
+    if request.method == "OPTIONS":
+        return ("", 204)
+    ua = request.headers.get("User-Agent", "")
+    if not ua or _BOT_RE.search(ua):
+        return ("", 204)
+    raw = request.get_data(as_text=True) or ""
+    if len(raw) > 2000:
+        return ("", 204)
+    try:
+        payload = json.loads(raw)
+    except Exception:
+        return ("", 204)
+    if not isinstance(payload, dict):
+        return ("", 204)
+    try:
+        now = datetime.now(KST)
+        day = now.strftime("%Y-%m-%d")
+        hour = str(now.hour)
+        kind = str(payload.get("e") or "")[:12]
+        ev = str(payload.get("ev") or "")[:40]
+        detail = re.sub(r"\s+", " ", str(payload.get("d") or "")).strip()[:40]
+        path = str(payload.get("p") or "/")[:80] or "/"
+        vid = re.sub(r"[^A-Za-z0-9_.-]", "", str(payload.get("v") or ""))[:40] or "anon"
+        src = str(payload.get("src") or "").strip().lower()
+        if src == "internal":
+            src = "direct"
+        if src and src not in TRACK_SOURCES:
+            src = "other"
+        vis_key = "om:vis:" + day
+        ev_key = "om:ev:" + day
+        src_key = "om:src:" + day
+        hour_key = "om:hour:" + day
+        page_key = "om:page:" + day
+        cmds = [["SADD", vis_key, vid], ["EXPIRE", vis_key, TRACK_TTL]]
+        if kind == "pageview":
+            cmds += [
+                ["HINCRBY", ev_key, "pv", 1],
+                ["EXPIRE", ev_key, TRACK_TTL],
+                ["HINCRBY", hour_key, hour, 1],
+                ["EXPIRE", hour_key, TRACK_TTL],
+                ["HINCRBY", page_key, path, 1],
+                ["EXPIRE", page_key, TRACK_TTL],
+            ]
+            if src:
+                cmds += [["HINCRBY", src_key, src, 1], ["EXPIRE", src_key, TRACK_TTL]]
+        elif kind == "event" and ev in TRACK_EVENTS:
+            cmds += [["HINCRBY", ev_key, ev, 1], ["EXPIRE", ev_key, TRACK_TTL]]
+            if detail:
+                dkey = "om:evd:" + day + ":" + ev
+                cmds += [["HINCRBY", dkey, detail, 1], ["EXPIRE", dkey, TRACK_TTL]]
+        else:
+            return ("", 204)
+        _redis(cmds)
+        return ("", 204)
+    except Exception:
+        return ("", 204)
+
+
+@app.get("/api/stats")
+def stats():
+    key = request.args.get("key") or request.headers.get("X-Stats-Key") or ""
+    if not STATS_KEY or not hmac.compare_digest(key, STATS_KEY):
+        return jsonify(ok=False, error="forbidden"), 403
+    try:
+        now = datetime.now(KST)
+        today = now.strftime("%Y-%m-%d")
+        days = [(now - timedelta(days=i)).strftime("%Y-%m-%d") for i in range(6, -1, -1)]
+        cmds = [
+            ["SCARD", "om:vis:" + today],
+            ["HGETALL", "om:ev:" + today],
+            ["HGETALL", "om:src:" + today],
+            ["HGETALL", "om:hour:" + today],
+            ["HGETALL", "om:page:" + today],
+        ]
+        for ev in TRACK_EVENTS:
+            cmds.append(["HGETALL", "om:evd:" + today + ":" + ev])
+        for d in days:
+            cmds.append(["SCARD", "om:vis:" + d])
+            cmds.append(["HGET", "om:ev:" + d, "pv"])
+        res = _redis(cmds)
+        idx = 0
+        visitors = _as_int(res[idx])
+        idx += 1
+        evs = _as_map(res[idx])
+        idx += 1
+        sources = _as_map(res[idx])
+        idx += 1
+        hourly_map = _as_map(res[idx])
+        idx += 1
+        pages = _as_map(res[idx])
+        idx += 1
+        details = {}
+        for ev in TRACK_EVENTS:
+            m = _as_map(res[idx])
+            idx += 1
+            details[ev] = [
+                {"name": k, "count": v}
+                for k, v in sorted(m.items(), key=lambda kv: -kv[1])[:5]
+            ]
+        daily = []
+        for d in days:
+            v = _as_int(res[idx])
+            idx += 1
+            pv = _as_int(res[idx])
+            idx += 1
+            daily.append({"date": d, "visitors": v, "pageviews": pv})
+        hourly = [hourly_map.get(str(h), 0) for h in range(24)]
+        return jsonify(
+            ok=True,
+            date=today,
+            updated_at=now.strftime("%Y-%m-%d %H:%M:%S"),
+            today={
+                "visitors": visitors,
+                "pageviews": evs.get("pv", 0),
+                "events": {ev: evs.get(ev, 0) for ev in TRACK_EVENTS},
+                "sources": sources,
+                "hourly": hourly,
+                "pages": pages,
+                "details": details,
+            },
+            daily=daily,
+        )
+    except Exception as e:
+        app.logger.warning("stats_error: %s", type(e).__name__)
+        return jsonify(ok=False, error="stats_unavailable"), 503
