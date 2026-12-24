@@ -13,7 +13,7 @@
 - 티스토리 블로그: https://originmarket.tistory.com
 - 핀터레스트: https://www.pinterest.com/originmarketkr/
 - 24시간 카카오톡 오픈채팅: https://open.kakao.com/o/sM957WUd (카카오톡 ID: originmarket)
-- 전화, 문자: 010-2905-9214
+- 전화 & 문자: 010-2905-9214
 - 단골 주문서(구글 폼): https://docs.google.com/forms/d/1MBqvXNofOqBVXMq8NkXSE97ZzzzTw8kf0wUQ_DVwLDc/viewform
 - 실시간 후기(노션): https://wirehaired-jury-a7b.notion.site/Review-e366eabae9ad410688ac319882bb4a8b?pvs=4
 - 전체 제품 구글 드라이브: https://drive.google.com/drive/folders/1emRDYjy1KSLX89eEmDqgqgbaqrYGHBaN?usp=sharing
@@ -40,7 +40,7 @@
 - 세부 품목: 스니커즈, 하이탑, 로퍼, 슬립온, 샌들, 슬리퍼
 - 브랜드: 디올 슈즈 (Dior), 골든구스 슈즈 (Golden Goose), 구찌 슈즈 (Gucci), 나이키 슈즈 (Nike), 뉴발란스 슈즈 (New Balance), 루부탱 슈즈 (Christian Louboutin), 루이비통 슈즈 (Louis Vuitton), 메종 마르지엘라 슈즈 (Maison Margiela), 발렌시아가 슈즈 (Balenciaga), 발렌티노 슈즈 (Valentino), 버버리 슈즈 (Burberry), 샤넬 슈즈 (CHANEL), 아디다스 슈즈 (adidas), 알렉산더맥퀸 슈즈 (Alexander McQueen), 에르메스 슈즈 (Hermès), 톰브라운 슈즈 (Thom Browne), 프라다 슈즈 (PRADA)
 
-### 시계 & 주얼리 (WATCHES & JEWELRY) — 14개 브랜드
+### 시계 & 주얼리 (WATCH & JEWELRY) — 14개 브랜드
 
 - 세부 품목: 시계, 반지, 목걸이, 팔찌, 브레이슬릿
 - 브랜드: 구찌 시계 & 주얼리 (Gucci), 까르띠에 시계 & 주얼리 (Cartier), 다미아니 시계 & 주얼리 (Damiani), 롤렉스 시계 & 주얼리 (Rolex), 루이비통 시계 & 주얼리 (Louis Vuitton), 메종 마르지엘라 시계 & 주얼리 (Maison Margiela), 발렌티노 시계 & 주얼리 (Valentino), 보테가베네타 시계 & 주얼리 (Bottega Veneta), 생로랑 시계 & 주얼리 (Saint Laurent), 스피도미터 시계 & 주얼리 (SPEEDOMETER), 아페쎄 시계 & 주얼리 (A.P.C.), 에르메스 시계 & 주얼리 (Hermès), 에센셜 시계 & 주얼리 (Essentials), 크롬하츠 시계 & 주얼리 (Chrome Hearts)
@@ -71,7 +71,7 @@
 - 나이키 Nike: 의류 & 아우터, 슈즈
 - 노비스 Nobis: 의류 & 아우터
 - 뉴발란스 New Balance: 슈즈
-- 닐바렛 Neil Barrett: 소싱 문의
+- 닐바렛 Neil Barrett: 소싱 문의 (사진 준비 중)
 - 다미아니 Damiani: 시계 & 주얼리
 - 디스퀘어드 Dsquared2: 의류 & 아우터
 - 롤렉스 Rolex: 시계 & 주얼리
@@ -129,16 +129,16 @@
 
 ## 상담, 주문 절차 (5단계)
 
-1. 제품 문의 — 카카오톡 오픈채팅으로 품명, 사진 문의
-2. 재고 확인 — 실시간 재고, 일정 안내
-3. 발주 진행 — 입금, 주문서 확인 후 발주
+1. 제품 문의 — 카카오톡 오픈채팅으로 품명 & 사진 문의
+2. 재고 확인 — 실시간 재고 & 일정 안내
+3. 발주 진행 — 입금 & 주문서 확인 후 발주
 4. 품질 검수 — 풀라벨 및 상태 검수
 5. 국내 발송 — 영업일 기준 1~4일 도착
 
 ## 배송, 이용 안내
 
 - 입금 확인 후 자체 검수를 거쳐 국내배송으로 발송하며, 영업일 기준 1~4일 내 도착합니다.
-- 단순 변심 교환, 환불은 불가하며, 동일 상품 사이즈 교환은 가능합니다.
+- 단순 변심 교환 & 환불은 불가하며, 동일 상품 사이즈 교환은 가능합니다.
 - 하자 발견 시 수령 당일에 연락해 주세요.
 - 주문서 작성 후 카카오톡으로 확인 연락을 한 번 남겨 주세요.
 - 카드 할부 결제 가능, 첫 구매 2개 이상 구매 시 1개 증정.

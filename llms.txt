@@ -20,7 +20,7 @@
 - 티스토리 블로그: https://originmarket.tistory.com
 - 핀터레스트: https://www.pinterest.com/originmarketkr/
 - 24시간 카카오톡 오픈채팅: https://open.kakao.com/o/sM957WUd (카카오톡 ID: originmarket)
-- 전화, 문자: 010-2905-9214
+- 전화 & 문자: 010-2905-9214
 - 단골 주문서(구글 폼): https://docs.google.com/forms/d/1MBqvXNofOqBVXMq8NkXSE97ZzzzTw8kf0wUQ_DVwLDc/viewform
 - 실시간 후기(노션): https://wirehaired-jury-a7b.notion.site/Review-e366eabae9ad410688ac319882bb4a8b?pvs=4
 - 전체 제품 구글 드라이브: https://drive.google.com/drive/folders/1emRDYjy1KSLX89eEmDqgqgbaqrYGHBaN?usp=sharing
@@ -28,9 +28,9 @@
 
 ## 상담, 주문 절차 (5단계)
 
-1. 제품 문의 — 카카오톡 오픈채팅으로 품명, 사진 문의
-2. 재고 확인 — 실시간 재고, 일정 안내
-3. 발주 진행 — 입금, 주문서 확인 후 발주
+1. 제품 문의 — 카카오톡 오픈채팅으로 품명 & 사진 문의
+2. 재고 확인 — 실시간 재고 & 일정 안내
+3. 발주 진행 — 입금 & 주문서 확인 후 발주
 4. 품질 검수 — 풀라벨 및 상태 검수
 5. 국내 발송 — 영업일 기준 1~4일 도착
 
@@ -40,7 +40,7 @@
 - 지갑 & 여권지갑 (WALLETS & PASSPORT HOLDERS): 반지갑, 장지갑, 카드지갑, 머니클립, 여권지갑, 오거나이저, 동전지갑 — 15개 브랜드
 - 의류 & 아우터 (APPAREL & OUTERWEAR): 반팔, 긴팔, 맨투맨, 후드, 가디건, 니트, 바람막이, 패딩, 숏패딩, 코트, 청바지, 팬츠, 드로즈 — 39개 브랜드
 - 슈즈 (SHOES): 스니커즈, 하이탑, 로퍼, 슬립온, 샌들, 슬리퍼 — 17개 브랜드
-- 시계 & 주얼리 (WATCHES & JEWELRY): 시계, 반지, 목걸이, 팔찌, 브레이슬릿 — 14개 브랜드
+- 시계 & 주얼리 (WATCH & JEWELRY): 시계, 반지, 목걸이, 팔찌, 브레이슬릿 — 14개 브랜드
 - 모자 & 선글라스 (HATS & SUNGLASSES): 볼캡, 버킷햇, 선글라스, 안경 — 15개 브랜드
 - 벨트 & 머플러 & 잡화 (BELTS, SCARVES & ACCESSORIES): 벨트, 스카프, 목도리, 머플러, 넥타이, 키링, 볼펜 — 19개 브랜드
 
@@ -60,7 +60,7 @@
 - 나이키 Nike: 의류 & 아우터, 슈즈
 - 노비스 Nobis: 의류 & 아우터
 - 뉴발란스 New Balance: 슈즈
-- 닐바렛 Neil Barrett: 소싱 문의
+- 닐바렛 Neil Barrett: 소싱 문의 (사진 준비 중)
 - 다미아니 Damiani: 시계 & 주얼리
 - 디스퀘어드 Dsquared2: 의류 & 아우터
 - 롤렉스 Rolex: 시계 & 주얼리
