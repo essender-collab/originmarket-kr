@@ -2790,6 +2790,17 @@
   70%, 100% { transform: scale(1.7); opacity: 0; }
 }
 
+.om-agent-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
 .om-agent-panel {
   position: absolute;
   right: 0;
@@ -2915,6 +2926,17 @@
   margin-top: 2px;
   animation: omAgentBubbleIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+.om-agent-chips--grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.om-agent-chips--grid .om-agent-chip {
+  width: 100%;
+  padding-left: 8px;
+  padding-right: 8px;
+  text-align: center;
+  white-space: nowrap;
+}
 .om-agent-chip {
   border: 1px solid var(--om-line);
   background: #FFFFFF;
@@ -3022,7 +3044,9 @@
 
 @media (max-width: 640px) {
   #omAgentRoot { right: 14px; bottom: 14px; bottom: max(14px, env(safe-area-inset-bottom)); }
-  .om-agent-launcher { width: 58px; height: 58px; }
+  .om-agent-launcher { width: 58px; height: 58px; z-index: 2; }
+  .om-agent-backdrop { display: block; }
+  #omAgentRoot[data-state="open"] .om-agent-backdrop { opacity: 1; pointer-events: auto; }
   .om-agent-panel {
     position: fixed;
     right: 12px;
@@ -3034,6 +3058,7 @@
     max-height: calc(100vh - 104px);
     max-height: calc(100dvh - 104px);
     border-radius: 22px;
+    z-index: 1;
   }
   .om-agent-body { padding: 14px 12px 8px; }
   .om-agent-bubble { max-width: 88%; }
@@ -3053,6 +3078,7 @@
 </style>
 <!-- AGENT START -->
 <div id="omAgentRoot" data-state="closed">
+  <div class="om-agent-backdrop" id="omAgentBackdrop" aria-hidden="true"></div>
   <section class="om-agent-panel" id="omAgentPanel" role="dialog" aria-modal="false" aria-labelledby="omAgentTitle" aria-hidden="true">
     <header class="om-agent-head">
       <div class="om-agent-head-avatar">
@@ -3061,7 +3087,7 @@
       </div>
       <div class="om-agent-head-text">
         <strong class="om-agent-title" id="omAgentTitle">오리진마켓 AI 안내</strong>
-        <span class="om-agent-sub">오리 · 24시간 상담 안내</span>
+        <span class="om-agent-sub">오리, 24시간 상담 안내</span>
       </div>
       <button type="button" class="om-agent-close" id="omAgentClose" aria-label="AI 안내 닫기">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -3089,6 +3115,7 @@
   var panel = document.getElementById('omAgentPanel');
   var launcher = document.getElementById('omAgentLauncher');
   var closeBtn = document.getElementById('omAgentClose');
+  var backdrop = document.getElementById('omAgentBackdrop');
   var body = document.getElementById('omAgentBody');
   var form = document.getElementById('omAgentForm');
   var input = document.getElementById('omAgentInput');
@@ -3096,13 +3123,17 @@
 
   var OPEN_CHAT = 'https://open.kakao.com/o/sM957WUd';
   var FALLBACK_ERR = '지금은 안내 연결이 잠시 원활하지 않아요. 아래 카카오톡 오픈채팅으로 문의해 주시면 24시간 바로 안내해 드립니다. ' + OPEN_CHAT;
-  var WELCOME = '안녕하세요! 오리진마켓 안내 캐릭터 오리예요. 취급 브랜드와 상품, 주문·배송 절차, 정품 검수 기준을 안내해 드릴게요. 가격과 실시간 재고는 카카오톡 오픈채팅에서 바로 확인하실 수 있어요.';
+  var WELCOME = '안녕하세요! 오리진마켓 안내 캐릭터 오리예요. 취급 브랜드와 상품, 주문 & 배송 절차, 정품 검수 기준을 안내해 드릴게요. 가격과 실시간 재고는 카카오톡 오픈채팅에서 바로 확인하실 수 있어요.';
   var MAX_HISTORY = 16;
+  var CHIP_KAKAO = '카톡 상담';
+  var CHIP_BRANDS = '인기 브랜드';
+  var CHIP_ORDER = '주문 & 배송';
+  var CHIP_INSPECT = '정품 검수';
   var QUICK = [
-    { label: '카톡 상담 연결', kakao: true },
-    { label: '인기 브랜드·신상', prompt: '오리진마켓에서 인기 있는 브랜드와 26년 신상, 최근 추가된 상품을 알려줘.' },
-    { label: '주문·배송 안내', prompt: '주문 절차와 배송, 교환·환불 규정을 알려줘.' },
-    { label: '정품 검수 기준', prompt: '정품 검수 기준과 믿을 수 있는 이유를 알려줘.' }
+    { label: CHIP_KAKAO, kakao: true },
+    { label: CHIP_BRANDS, prompt: '오리진마켓에서 인기 있는 브랜드와 26년 신상, 최근 추가된 상품을 알려줘.' },
+    { label: CHIP_ORDER, prompt: '주문 절차와 배송, 교환 & 환불 규정을 알려줘.' },
+    { label: CHIP_INSPECT, prompt: '정품 검수 기준과 믿을 수 있는 이유를 알려줘.' }
   ];
   var history = [];
   var busy = false;
@@ -3178,10 +3209,10 @@
     return row;
   }
 
-  function addChips(chips) {
+  function addChips(chips, asGrid) {
     if (!chips || !chips.length) return;
     var wrap = document.createElement('div');
-    wrap.className = 'om-agent-chips';
+    wrap.className = 'om-agent-chips' + (asGrid ? ' om-agent-chips--grid' : '');
     chips.forEach(function (chip) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -3205,8 +3236,8 @@
   }
 
   function followUpChips(label) {
-    var labels = ['카톡 상담 연결', '주문·배송 안내', '정품 검수 기준'];
-    if (label === '인기 브랜드·신상') labels = ['카톡 상담 연결', '주문·배송 안내'];
+    var labels = [CHIP_KAKAO, CHIP_ORDER, CHIP_INSPECT];
+    if (label === CHIP_BRANDS) labels = [CHIP_KAKAO, CHIP_ORDER];
     return labels.filter(function (l) { return l !== label; }).map(findChip).filter(Boolean);
   }
 
@@ -3239,7 +3270,7 @@
     scrollToBottom();
     history.push({ role: 'assistant', content: '카카오톡 오픈채팅으로 24시간 1:1 상담을 받으실 수 있어요. ' + OPEN_CHAT });
     trimHistory();
-    addChips(followUpChips('카톡 상담 연결'));
+    addChips(followUpChips(CHIP_KAKAO));
   }
 
   function trimHistory() {
@@ -3298,7 +3329,7 @@
     if (!welcomed) {
       welcomed = true;
       addBubble('ai', WELCOME);
-      addChips(QUICK);
+      addChips(QUICK, true);
     }
     scrollToBottom();
     if (window.matchMedia('(min-width: 768px)').matches) {
@@ -3318,6 +3349,7 @@
     if (root.getAttribute('data-state') === 'open') closePanel(); else openPanel();
   });
   closeBtn.addEventListener('click', closePanel);
+  backdrop.addEventListener('click', closePanel);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && root.getAttribute('data-state') === 'open') {
       closePanel();
