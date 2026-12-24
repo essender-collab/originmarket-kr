@@ -288,53 +288,60 @@
     border-bottom: 1px solid #1A1A1A;
   }
 
-  /* 2a. Hero motto strip — 7년+ 전통 & 1,000+ 후기, 79+ 브랜드 & 1~4일 국내 직발송 */
+  /* 2a. Hero motto strip — 공식 모토 + 7년+ 전통 & 1,000+ 후기, 79+ 브랜드 & 1~4일 국내 직발송 */
   .hero-motto {
     border-bottom: 1px solid var(--line-dark);
   }
 
   .hero-motto-inner {
     display: flex;
-    align-items: center;
-    gap: 28px;
-    padding-top: 22px;
-    padding-bottom: 22px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 20px;
+    padding-bottom: 20px;
   }
 
   .hero-motto-kicker {
-    flex: 0 0 auto;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.2em;
     line-height: 1.4;
     color: #9A9A9A;
-    white-space: nowrap;
   }
 
-  .hero-motto-lines {
-    flex: 1;
+  .hero-motto-title {
+    font-size: clamp(17px, 2.5vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.22;
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-motto-chunk { display: inline-block; }
+
+  .hero-motto-bar {
+    font-weight: 400;
+    color: #7A7A7A;
+    margin-right: 0.04em;
+  }
+
+  .hero-motto-stats {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
-    align-items: baseline;
-    gap: 4px 40px;
-    min-width: 0;
-  }
-
-  .hero-motto-line {
-    font-size: clamp(20px, 2.05vw, 28px);
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1.2;
-    color: #FFFFFF;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
+    gap: 4px 28px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    color: #D8D8D8;
   }
 
   .hero-motto-amp {
     font-weight: 500;
     color: #8F8F8F;
-    margin: 0 0.1em;
+    margin: 0 0.08em;
   }
 
   .hero-grid {
@@ -1562,22 +1569,9 @@
 
   /* Responsive */
   @media (max-width: 900px) {
-    .hero-motto-inner {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-      padding-top: 16px;
-      padding-bottom: 16px;
-    }
-    .hero-motto-kicker { white-space: normal; }
-    .hero-motto-lines {
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: flex-start;
-      gap: 3px;
-      width: 100%;
-    }
-    .hero-motto-line { font-size: clamp(17px, 4.5vw, 24px); white-space: normal; }
+    .hero-motto-inner { gap: 8px; padding-top: 14px; padding-bottom: 14px; }
+    .hero-motto-title { font-size: clamp(16px, 4.45vw, 24px); }
+    .hero-motto-stats { flex-direction: column; gap: 1px; font-size: 12.5px; }
     .hero-grid {
       grid-template-columns: 1fr;
       gap: 36px;
@@ -1623,7 +1617,6 @@
     }
     .sec-head .sec-meta,
     .sec-head > span { text-align: left; }
-    .hero-motto-inner { padding-top: 14px; padding-bottom: 14px; }
     .hero-desc { font-size: 14px; }
     .hero-grid { padding-top: 28px; padding-bottom: 36px; }
     .hero-pictos { padding-bottom: 36px; }
@@ -1694,9 +1687,10 @@
       <div class="hero-motto" role="note" aria-label="오리진마켓 모토">
         <div class="container hero-motto-inner">
           <p class="hero-motto-kicker">SINCE 2019, PRIVATE LUXURY BOUTIQUE</p>
-          <div class="hero-motto-lines">
-            <p class="hero-motto-line">7년+ 전통 <span class="hero-motto-amp">&amp;</span> 1,000+ 후기</p>
-            <p class="hero-motto-line">79+ 브랜드 <span class="hero-motto-amp">&amp;</span> 1~4일 국내 직발송</p>
+          <p class="hero-motto-title"><span class="hero-motto-chunk">【 Originmarket은 단골과 전통이 있습니다</span><span class="hero-motto-chunk"><span class="hero-motto-bar">ㅣ</span>자사단독 수입</span><span class="hero-motto-chunk"><span class="hero-motto-bar">ㅣ</span>국내배송 】</span></p>
+          <div class="hero-motto-stats">
+            <span>7년+ 전통 <span class="hero-motto-amp">&amp;</span> 1,000+ 후기</span>
+            <span>79+ 브랜드 <span class="hero-motto-amp">&amp;</span> 1~4일 국내 직발송</span>
           </div>
         </div>
       </div>
