@@ -1486,6 +1486,107 @@
     color: #AAAAAA;
   }
 
+  /* 카톡 전환 CTA (카테고리, 브랜드 상세, 상품 모달) */
+  .cat-notice { margin-top: 16px; }
+
+  .kakao-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 30px;
+    background: #000000;
+    color: #FFFFFF;
+    border: 1px solid #000000;
+  }
+
+  #brandDetailArea .kakao-cta { margin-bottom: 24px; }
+  #brandDetailArea .kakao-cta + .sub-pills { margin-top: 0; }
+
+  .kakao-cta.is-inverse {
+    background: #FFFFFF;
+    color: #000000;
+    border-color: #FFFFFF;
+  }
+
+  .kakao-cta-copy { min-width: 0; }
+
+  .kakao-cta-kicker {
+    display: block;
+    font-family: var(--font-en);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    line-height: 1.4;
+    color: #AAAAAA;
+    margin-bottom: 8px;
+  }
+
+  .kakao-cta.is-inverse .kakao-cta-kicker { color: #333333; }
+
+  .kakao-cta-title {
+    display: block;
+    font-size: clamp(17px, 2vw, 22px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
+  }
+
+  .kakao-cta-sub {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #AAAAAA;
+  }
+
+  .kakao-cta.is-inverse .kakao-cta-sub { color: #333333; }
+
+  .kakao-cta-note {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #AAAAAA;
+  }
+
+  .kakao-cta.is-inverse .kakao-cta-note { color: #333333; }
+
+  .kakao-cta-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 54px;
+    padding: 0 24px;
+    background: #FFFFFF;
+    color: #000000;
+    border: 1px solid #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+
+  .kakao-cta-btn:hover { background: transparent; color: #FFFFFF; }
+  .kakao-cta-btn:active { transform: scale(0.98); }
+  .kakao-cta-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  .kakao-cta.is-inverse .kakao-cta-btn {
+    background: #000000;
+    color: #FFFFFF;
+    border-color: #000000;
+  }
+
+  .kakao-cta.is-inverse .kakao-cta-btn:hover { background: #FFFFFF; color: #000000; }
+
+  @media (max-width: 760px) {
+    .kakao-cta { flex-direction: column; align-items: stretch; gap: 16px; padding: 22px 20px; }
+    .kakao-cta-btn { width: 100%; min-height: 52px; padding: 0 16px; }
+  }
+
   /* 10. Quick view modal */
   .modal-backdrop {
     position: fixed;
@@ -1537,10 +1638,46 @@
 
   .modal-actions {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 8px;
-    margin-top: 8px;
+    margin-top: 4px;
   }
+
+  .modal-kakao {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    border: 1px solid #000000;
+    background: #FFFFFF;
+  }
+
+  .modal-kakao-kicker {
+    font-family: var(--font-en);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    line-height: 1.4;
+    color: #333333;
+  }
+
+  .modal-kakao-sub {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #333333;
+  }
+
+  .modal-kakao-btn {
+    width: 100%;
+    min-height: 52px;
+    padding: 10px 14px;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: normal;
+  }
+
+  .modal-kakao-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 
   .modal-close {
     width: 100%;
@@ -1929,7 +2066,7 @@
             <span class="cat-arrow" aria-hidden="true">→</span>
           </button>
         </div>
-        <div id="catNotice" class="status-msg" style="margin-top:16px; display:none;"></div>
+        <div id="catNotice" class="cat-notice" style="display:none;"></div>
       </div>
     </section>
 
@@ -1953,8 +2090,34 @@
             </div>
             <span id="selectedBrandMeta" class="sec-meta">품목 선택</span>
           </div>
+          <!-- KAKAO CTA START -->
+          <div class="kakao-cta" id="brandKakaoCta" data-om-context="">
+            <div class="kakao-cta-copy">
+              <span class="kakao-cta-kicker">KAKAOTALK 1:1 INQUIRY <span id="brandKakaoCtaCtx">/ SELECTED BRAND</span></span>
+              <strong class="kakao-cta-title">이 품목, 실시간 재고 &amp; 가격이 궁금하신가요?</strong>
+              <p class="kakao-cta-sub">사진 한 장만 보내주시면 바로 확인해 드려요. 단순 가격 문의도 부담 없이 주세요.</p>
+            </div>
+            <a class="kakao-cta-btn" href="https://open.kakao.com/o/sM957WUd" target="_blank" rel="noopener" data-om-loc="brand_detail_kakao">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9.5L4 20V5.5Z"/></svg>
+              <span>이 품목 실시간 재고 &amp; 가격 카톡으로 바로 묻기</span>
+            </a>
+          </div>
+          <!-- KAKAO CTA END -->
           <div class="sub-pills" id="subPills"></div>
           <div id="brandProductsWrap"></div>
+          <!-- KAKAO CTA BOTTOM START -->
+          <div class="kakao-cta" id="brandKakaoCtaBottom" data-om-context="">
+            <div class="kakao-cta-copy">
+              <span class="kakao-cta-kicker">KAKAOTALK 1:1 INQUIRY</span>
+              <strong class="kakao-cta-title">찾으시는 제품이 안 보이시나요?</strong>
+              <p class="kakao-cta-sub">사진 한 장만 보내주시면 바로 확인해 드려요. 단순 가격 문의도 부담 없이 주세요.</p>
+            </div>
+            <a class="kakao-cta-btn" href="https://open.kakao.com/o/sM957WUd" target="_blank" rel="noopener" data-om-loc="brand_detail_kakao">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9.5L4 20V5.5Z"/></svg>
+              <span>이 품목 실시간 재고 &amp; 가격 카톡으로 바로 묻기</span>
+            </a>
+          </div>
+          <!-- KAKAO CTA BOTTOM END -->
         </div>
       </div>
     </section>
@@ -2484,8 +2647,15 @@
         <span id="modalBrand" class="prod-brand"></span>
         <h3 id="modalTitle" style="font-size:17px; font-weight:800; letter-spacing:-0.02em;"></h3>
         <p style="font-size:13px; color:#333333; line-height:1.65;">모든 제품 가격은 시세에 따라 달라지므로 카카오톡으로 편하게 문의해 주세요. 풀라벨 검수 후 국내배송(1~4일) 출고됩니다.</p>
+        <div class="modal-kakao">
+          <span class="modal-kakao-kicker">KAKAOTALK 1:1 INQUIRY</span>
+          <p class="modal-kakao-sub">사진 한 장만 보내주시면 바로 확인해 드려요. 단순 가격 문의도 부담 없이 주세요.</p>
+          <a class="btn btn-black modal-kakao-btn" id="modalKakaoBtn" href="https://open.kakao.com/o/sM957WUd" target="_blank" rel="noopener" data-om-loc="product_modal_kakao" data-om-context="">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9.5L4 20V5.5Z"/></svg>
+            <span>이 품목 실시간 재고 &amp; 가격 카톡으로 바로 묻기</span>
+          </a>
+        </div>
         <div class="modal-actions">
-          <a class="btn btn-black" href="https://open.kakao.com/o/sM957WUd" target="_blank" rel="noopener">카톡으로 가격 문의</a>
           <a class="btn btn-white" href="https://docs.google.com/forms/d/1MBqvXNofOqBVXMq8NkXSE97ZzzzTw8kf0wUQ_DVwLDc/viewform" target="_blank" rel="noopener">단골 주문서 작성</a>
         </div>
         <button class="modal-close" id="modalClose" type="button">닫기</button>
@@ -2508,6 +2678,16 @@
   const brandProductsWrap = document.getElementById('brandProductsWrap');
   const new26Grid = document.getElementById('new26Grid');
   const searchInput = document.getElementById('searchInput');
+  const modalKakaoBtn = document.getElementById('modalKakaoBtn');
+
+  function setBrandKakaoContext(label) {
+    const ctx = String(label || '').replace(/\s+/g, ' ').trim().slice(0, 32);
+    document.querySelectorAll('#brandDetailArea .kakao-cta').forEach(el => {
+      el.setAttribute('data-om-context', ctx);
+    });
+    const ctxEl = document.getElementById('brandKakaoCtaCtx');
+    if (ctxEl) ctxEl.textContent = ctx ? ('/ ' + ctx) : '/ SELECTED BRAND';
+  }
 
   function renderBrands(filterText = '') {
     const q = filterText.trim().toLowerCase();
@@ -2562,6 +2742,7 @@
     renderBrands(searchInput.value);
     brandDetailArea.style.display = 'block';
     selectedBrandTitle.textContent = brandName;
+    setBrandKakaoContext(brandName);
     selectedBrandMeta.textContent = '구글 드라이브 불러오는 중...';
     subPills.innerHTML = '';
     brandProductsWrap.innerHTML = '<div class="status-msg">상품 목록을 불러오고 있습니다...</div>';
@@ -2582,6 +2763,7 @@
         p.addEventListener('click', async () => {
           subPills.querySelectorAll('.sub-pill').forEach(x => x.classList.remove('active'));
           p.classList.add('active');
+          setBrandKakaoContext(`${brandName}, ${p.dataset.name}`);
           brandProductsWrap.innerHTML = '<div class="status-msg">사진을 불러오고 있습니다...</div>';
           const r2 = await fetch(`api/folder/${p.dataset.id}`);
           const d2 = await r2.json();
@@ -2590,11 +2772,13 @@
       });
 
       const first = folders[0];
+      setBrandKakaoContext(`${brandName}, ${first.name}`);
       const r2 = await fetch(`api/folder/${first.id}`);
       const d2 = await r2.json();
       renderProductCards(brandProductsWrap, d2.files || [], `${brandName}, ${first.name}`);
     } else {
       selectedBrandMeta.textContent = `상품 ${files.length}개`;
+      setBrandKakaoContext(brandName);
       renderProductCards(brandProductsWrap, files, brandName);
     }
   }
@@ -2646,10 +2830,20 @@
       const box = document.getElementById('catNotice');
       box.style.display = 'block';
       box.innerHTML = `
-        <strong>[${kw}]</strong> 아래 <strong>BRANDS DIRECTORY</strong>에서 브랜드를 선택하시면 해당 품목 폴더가 바로 열립니다.<br />
-        찾으시는 제품이 있다면 사진 한 장만 카톡으로 보내주세요.<br /><br />
-        <a class="btn btn-black" href="https://open.kakao.com/o/sM957WUd" target="_blank" rel="noopener">카톡으로 ${kw} 문의하기</a>
+        <div class="kakao-cta is-inverse" data-om-context="${kw}">
+          <div class="kakao-cta-copy">
+            <span class="kakao-cta-kicker">KAKAOTALK 1:1 INQUIRY / ${kw}</span>
+            <strong class="kakao-cta-title">[${kw}] 실시간 재고 &amp; 가격, 카톡으로 바로 확인하세요</strong>
+            <p class="kakao-cta-sub">사진 한 장만 보내주시면 바로 확인해 드려요. 단순 가격 문의도 부담 없이 주세요.</p>
+            <p class="kakao-cta-note">아래 BRANDS DIRECTORY에서 브랜드를 선택하시면 해당 품목 폴더가 바로 열립니다.</p>
+          </div>
+          <a class="kakao-cta-btn" href="https://open.kakao.com/o/sM957WUd" target="_blank" rel="noopener" data-om-loc="category_kakao" data-om-context="${kw}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9.5L4 20V5.5Z"/></svg>
+            <span>이 품목 실시간 재고 &amp; 가격 카톡으로 바로 묻기</span>
+          </a>
+        </div>
       `;
+      if (box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
   });
 
@@ -2668,6 +2862,10 @@
     modalImg.classList.toggle('is-cutout', /hero-cutouts\//.test(String(src)));
     modalBrand.textContent = brand;
     modalTitle.textContent = title;
+    if (modalKakaoBtn) {
+      const ctx = [brand, title].filter(Boolean).join(', ').replace(/\s+/g, ' ').trim().slice(0, 32);
+      modalKakaoBtn.setAttribute('data-om-context', ctx);
+    }
     backdrop.classList.add('open');
   }
   document.getElementById('modalClose').addEventListener('click', () => backdrop.classList.remove('open'));
@@ -3287,6 +3485,8 @@
     try {
       if (el.closest && el.closest('.om-agent-panel')) return 'agent';
       if (el.closest && el.closest('#modalBackdrop')) return 'product_modal';
+      if (el.closest && el.closest('#brandDetailArea')) return 'brand_detail';
+      if (el.closest && el.closest('#catNotice')) return 'category_notice';
       var sec = el.closest ? el.closest('section[id], header[id], footer[id]') : null;
       if (sec && sec.id) return String(sec.id).slice(0, 40);
       if (el.closest && el.closest('footer')) return 'footer';
@@ -3300,8 +3500,14 @@
     if (!t || !t.closest) return;
     var a = t.closest('a[href]');
     if (a && String(a.href || '').indexOf('open.kakao.com/o/sM957WUd') !== -1) {
-      var loc = omLoc(a);
-      window.omTrack('kakao_openchat_click', { link_location: loc }, loc);
+      var loc = a.getAttribute('data-om-loc') || omLoc(a);
+      var ctxEl = a.closest ? a.closest('[data-om-context]') : null;
+      var ctx = String(a.getAttribute('data-om-context') || (ctxEl ? ctxEl.getAttribute('data-om-context') : '') || '').replace(/\s+/g, ' ').trim().slice(0, 32);
+      if (ctx) {
+        window.omTrack('kakao_openchat_click', { link_location: loc, context: ctx }, (loc + ' / ' + ctx).slice(0, 40));
+      } else {
+        window.omTrack('kakao_openchat_click', { link_location: loc }, loc);
+      }
     }
     var tile = t.closest('.cat-tile');
     if (tile) {
