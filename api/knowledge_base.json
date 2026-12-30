@@ -1,5 +1,5 @@
 {
- "kb_version": "2026-12-24.2",
+ "kb_version": "2026-12-24.3",
  "brand_profile": {
   "name": "오리진마켓 (Origin Market)",
   "identity": "대한민국에서 7년 이상 운영해 온 정품 명품 리셀, 중고명품, 자사 단독 수입 부티크",
@@ -20,7 +20,7 @@
   "open_chat": "https://open.kakao.com/o/sM957WUd",
   "kakao_id": "originmarket",
   "phone": "010-2905-9214",
-  "order_form": "https://docs.google.com/forms/d/1MBqvXNofOqBVXMq8NkXSE97ZzzzTw8kf0wUQ_DVwLDc/viewform",
+  "order_form": "https://originmarket.kr/order",
   "reviews": "https://wirehaired-jury-a7b.notion.site/Review-e366eabae9ad410688ac319882bb4a8b?pvs=4",
   "drive": "https://drive.google.com/drive/folders/1emRDYjy1KSLX89eEmDqgqgbaqrYGHBaN?usp=sharing"
  },
@@ -794,6 +794,14 @@
   {
    "q": "아크테릭스 제품은 어떤 종류가 있나요?",
    "a": "아크테릭스(Arc'teryx) 의류 4종을 취급합니다. 차콜 플리스 집업 베스트, 블랙 후드 다운 패딩(브라운 지퍼), 올리브 고어텍스 쉘 후드 자켓, 버건디 쉘 후드 자켓입니다. 아크테릭스 베스트, 아크테릭스 패딩, 아크테릭스 쉘 자켓 모두 가격과 재고는 24시간 카카오톡 오픈채팅(https://open.kakao.com/o/sM957WUd)으로 품명과 사진을 보내 문의하시면 안내해 드립니다."
+  },
+  {
+   "q": "캐나다구스 제품은 어떤 종류가 있나요?",
+   "a": "캐나다구스(Canada Goose) 의류 3종을 취급합니다. 블랙 라벨 유광 블랙 후드 숏패딩, 실버 메탈릭 퍼퍼 패딩, 매트 블랙 후드 다운 자켓입니다. 캐나다구스 블랙라벨, 캐나다구스 패딩, 캐나다구스 숏패딩 모두 가격과 재고는 24시간 카카오톡 오픈채팅(https://open.kakao.com/o/sM957WUd)으로 품명과 사진을 보내 문의하시면 안내해 드립니다."
+  },
+  {
+   "q": "몽클레어 제품은 어떤 종류가 있나요?",
+   "a": "몽클레어(Moncler) 의류 5종을 취급합니다. 퍼 후드 블랙 다운 패딩, 옐로우 후드 배색 블랙 숏패딩, 전면 로고 레터링 블랙 패딩, 더블 지퍼 포켓 블랙 다운 패딩, 유광 블랙 마야 스타일 후드 패딩입니다. 몽클레어 패딩, 몽클레어 숏패딩, 몽클레어 마야 모두 가격과 재고는 24시간 카카오톡 오픈채팅(https://open.kakao.com/o/sM957WUd)으로 품명과 사진을 보내 문의하시면 안내해 드립니다."
   },
   {
    "q": "오리진마켓의 공식 채널은 어디인가요?",

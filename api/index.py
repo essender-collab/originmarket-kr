@@ -60,7 +60,7 @@ _INLINE_KB_JSON = r'''{
   "open_chat": "https://open.kakao.com/o/sM957WUd",
   "kakao_id": "originmarket",
   "phone": "010-2905-9214",
-  "order_form": "https://docs.google.com/forms/d/1MBqvXNofOqBVXMq8NkXSE97ZzzzTw8kf0wUQ_DVwLDc/viewform",
+  "order_form": "https://originmarket.kr/order",
   "reviews": "https://wirehaired-jury-a7b.notion.site/Review-e366eabae9ad410688ac319882bb4a8b?pvs=4",
   "drive": "https://drive.google.com/drive/folders/1emRDYjy1KSLX89eEmDqgqgbaqrYGHBaN?usp=sharing"
  },
@@ -1383,6 +1383,7 @@ UPSTASH_TOKEN = os.environ.get("UPSTASH_REDIS_REST_TOKEN", "")
 STATS_KEY = os.environ.get("ORIGINMARKET_STATS_KEY", "")
 TRACK_EVENTS = (
     "kakao_openchat_click",
+    "order_submit",
     "agent_open",
     "agent_message_send",
     "category_click",
