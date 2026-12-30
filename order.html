@@ -881,6 +881,7 @@
     option: 'entry.1547890257',
     request: 'entry.667261086'
   };
+  var FORM_TOKEN = '-5067432937319260806';
   var REQUIRED = ['name', 'contact', 'address', 'item'];
 
   var form = document.getElementById('orderForm');
@@ -964,10 +965,14 @@
     submitBtn.disabled = true;
     submitBtn.textContent = '접수 중...';
 
-    var body = new FormData();
+    var body = new URLSearchParams();
     Object.keys(ENTRY).forEach(function (key) {
       body.append(ENTRY[key], data[key]);
     });
+    body.append('fvv', '1');
+    body.append('pageHistory', '0');
+    body.append('fbzx', FORM_TOKEN);
+    body.append('submissionTimestamp', '-1');
 
     fetch(FORM_ACTION, { method: 'POST', mode: 'no-cors', body: body })
       .then(function () {
