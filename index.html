@@ -2054,8 +2054,8 @@
   }
   .folder-sub-btn:hover { border-color: #000000; }
 
-  .folder-product-grid[data-count="1"] { grid-template-columns: minmax(0, 520px); }
-  .folder-product-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; }
+  .folder-product-grid[data-count="1"] { grid-template-columns: minmax(0, 520px); width: 100%; margin: 0 auto; }
+  .folder-product-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; margin: 0 auto; }
   .folder-product-grid[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 780px) {
     .folder-product-grid[data-count="2"],
@@ -3470,7 +3470,7 @@
 
     // 폴더 ID별 대표 표시 이름 (없으면 파일명에서 자동 추정)
     const FOLDER_LABELS = {
-      '1JKDpfFg1qgphHVGJScDFVAGaN4kGGxOa': { title: '고야드 (Goyard) · 여권지갑', brand: '고야드 (Goyard)', item: '여권지갑' }
+      '1JKDpfFg1qgphHVGJScDFVAGaN4kGGxOa': { title: '고야드 (Goyard) / 여권지갑', brand: '고야드 (Goyard)', item: '여권지갑' }
     };
 
     const view = document.getElementById('folderView');
@@ -3487,17 +3487,18 @@
     view.hidden = false;
 
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const cleanName = name => String(name || '').replace(/\.[^.]+$/, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+    const noDot = s => String(s == null ? '' : s).replace(/\s*\u00b7\s*/g, ' / ');
+    const cleanName = name => noDot(String(name || '').replace(/\.[^.]+$/, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim());
 
     function deriveLabel(files) {
       const known = FOLDER_LABELS[folderId];
       if (known) return known;
       const tokens = String((files && files[0] && files[0].name) || '').replace(/\.[^.]+$/, '').split('_').map(t => t.trim()).filter(Boolean);
       if (tokens.length) {
-        const brand = tokens[0];
+        const brand = noDot(tokens[0]);
         const rest = tokens.slice(1).filter(t => !/^\d+\s*(컬러|color|개|종|size)?$/i.test(t));
-        const item = rest.length ? rest[rest.length - 1] : '';
-        return { title: item ? (brand + ' · ' + item) : brand, brand, item };
+        const item = rest.length ? noDot(rest[rest.length - 1]) : '';
+        return { title: item ? (brand + ' / ' + item) : brand, brand, item };
       }
       return { title: '오리진마켓 셀렉션', brand: 'ORIGIN MARKET', item: '' };
     }
@@ -3593,13 +3594,13 @@
         const label = deriveLabel(files);
         titleEl.textContent = label.title;
         document.title = label.title + ' | 오리진마켓 Origin Market';
-        metaEl.textContent = files.length ? ('상품 사진 ' + files.length + '개 · 가격은 카카오톡으로 문의') : '품목 폴더';
-        if (kakaoCtxEl) kakaoCtxEl.textContent = '/ ' + label.title;
+        metaEl.textContent = files.length ? ('상품 사진 ' + files.length + '개 | 가격은 카카오톡으로 문의') : '품목 폴더';
+        if (kakaoCtxEl) kakaoCtxEl.textContent = ' - ' + label.title;
         if (kakaoTitleEl) kakaoTitleEl.textContent = '[' + label.title + '] 실시간 재고 & 가격, 카톡으로 바로 확인하세요';
         document.querySelectorAll('#folderView [data-om-loc]').forEach(el => el.setAttribute('data-om-context', label.title.slice(0, 32)));
         if (folders.length) {
           subEl.hidden = false;
-          subEl.innerHTML = folders.map(sf => `<button type="button" class="folder-sub-btn" data-id="${esc(sf.id)}">${esc(sf.name || '품목')}</button>`).join('');
+          subEl.innerHTML = folders.map(sf => `<button type="button" class="folder-sub-btn" data-id="${esc(sf.id)}">${esc(noDot(sf.name || '품목'))}</button>`).join('');
           subEl.querySelectorAll('.folder-sub-btn').forEach(btn => btn.addEventListener('click', () => {
             loadFolder(btn.dataset.id);
           }));
