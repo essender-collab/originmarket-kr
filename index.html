@@ -1959,6 +1959,127 @@
     }
     .fast-inquiry.is-visible:active { transform: scale(0.97); }
   }
+
+  /* 11. Item folder deep link (?folder=<folder_id>) standalone view */
+  .folder-view { display: none; background: #FFFFFF; }
+  body.om-folder-mode { background: #FFFFFF; }
+  body.om-folder-mode #folderView { display: block; }
+  body.om-folder-mode > .ticker,
+  body.om-folder-mode > .mall-header,
+  body.om-folder-mode > main,
+  body.om-folder-mode > .mall-footer,
+  body.om-folder-mode > .fast-inquiry,
+  body.om-folder-mode > #omAgentRoot { display: none !important; }
+
+  .folder-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: #FFFFFF;
+    border-bottom: 1px solid #000000;
+  }
+  .folder-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 13px;
+    padding-bottom: 13px;
+  }
+  .folder-header-cta { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+  .folder-body { padding-top: 30px; padding-bottom: 56px; }
+
+  .folder-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #000000;
+  }
+  .folder-title-wrap { min-width: 0; flex: 1; }
+  .folder-title {
+    font-family: var(--font);
+    font-size: clamp(24px, 3.6vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    color: #000000;
+    overflow-wrap: anywhere;
+  }
+  .folder-meta {
+    margin-top: 8px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #333333;
+  }
+  .folder-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid #000000;
+    border-radius: 0;
+    background: #FFFFFF;
+    color: #000000;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .folder-copy-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .folder-copy-btn:hover,
+  .folder-copy-btn.is-copied { background: #000000; color: #FFFFFF; }
+
+  .folder-subfolders { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .folder-subfolders[hidden] { display: none; }
+  .folder-sub-btn {
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid #E5E5E5;
+    border-radius: 0;
+    background: #FFFFFF;
+    color: #000000;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .folder-sub-btn:hover { border-color: #000000; }
+
+  .folder-kakao { margin-top: 34px; }
+
+  .folder-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .folder-actions .btn { min-height: 50px; }
+
+  .folder-motto {
+    margin: 30px 0 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.6;
+    color: #333333;
+  }
+
+  @media (max-width: 640px) {
+    .folder-body { padding-top: 22px; padding-bottom: 40px; }
+    .folder-head { align-items: flex-start; gap: 12px; }
+    .folder-copy-btn { min-height: 38px; padding: 0 12px; font-size: 11.5px; }
+    .folder-actions { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -2860,6 +2981,58 @@
     </section>
   </main>
 
+  <!-- FOLDER DEEP LINK VIEW START: ?folder=<folder_id> item folder standalone view -->
+  <section id="folderView" class="folder-view" hidden aria-labelledby="folderTitle">
+    <header class="folder-header">
+      <div class="container folder-header-inner">
+        <a class="brand-lockup" href="/" aria-label="오리진마켓 Origin Market 홈으로">
+          <img class="brand-logo" src="logo_oneline_black.svg" alt="오리진마켓 Origin Market" width="1901" height="326" />
+        </a>
+        <div class="folder-header-cta">
+          <a class="btn btn-white btn-sm" href="/order">단골 주문서</a>
+          <a class="btn btn-black btn-sm" href="/">전체 상품 보기</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="container folder-body">
+      <div class="folder-head">
+        <div class="folder-title-wrap">
+          <span class="sec-kicker">ORIGIN MARKET — SELECTED ITEM</span>
+          <h1 id="folderTitle" class="folder-title">품목을 불러오는 중...</h1>
+          <p id="folderMeta" class="folder-meta">상품 사진을 불러오고 있습니다...</p>
+        </div>
+        <button type="button" class="folder-copy-btn" id="folderCopyBtn" aria-label="이 품목 링크 복사">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.5 1.5"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.5-1.5"/></svg>
+          <span id="folderCopyLabel">이 품목 링크 복사</span>
+        </button>
+      </div>
+
+      <div id="folderSubfolders" class="folder-subfolders" hidden></div>
+      <div id="folderGrid" class="folder-grid"></div>
+
+      <div class="kakao-cta is-inverse folder-kakao">
+        <div class="kakao-cta-copy">
+          <span class="kakao-cta-kicker">KAKAOTALK 1:1 INQUIRY <span id="folderKakaoCtx"></span></span>
+          <strong class="kakao-cta-title" id="folderKakaoTitle">실시간 재고 &amp; 가격, 카톡으로 바로 확인하세요</strong>
+          <p class="kakao-cta-sub">사진 한 장만 보내주시면 바로 확인해 드려요. 단순 가격 문의도 부담 없이 주세요.</p>
+        </div>
+        <a class="kakao-cta-btn" href="https://open.kakao.com/o/sM957WUd" target="_blank" rel="noopener" data-om-loc="folder_view_kakao" data-om-context="">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9.5L4 20V5.5Z"/></svg>
+          <span>이 품목 실시간 재고 &amp; 가격 카톡으로 바로 묻기</span>
+        </a>
+      </div>
+
+      <div class="folder-actions">
+        <a class="btn btn-white" href="/">전체 상품 보기</a>
+        <button type="button" class="btn btn-black" id="folderCopyBtnBottom">이 품목 링크 복사</button>
+      </div>
+
+      <p class="folder-motto">【 Originmarket은 단골과 전통이 있습니다ㅣ자사단독 수입ㅣ국내배송 】</p>
+    </div>
+  </section>
+  <!-- FOLDER DEEP LINK VIEW END -->
+
   <footer class="mall-footer">
     <div class="container footer-inner">
       <div class="footer-col">
@@ -3281,6 +3454,163 @@
       }
     })();
   }
+  // ── Item folder deep link (?folder=<folder_id>) ─────────────────────
+  (function initFolderDeepLink() {
+    let folderId = '';
+    try { folderId = (new URLSearchParams(window.location.search).get('folder') || '').trim(); } catch (e) {}
+    if (!folderId || !/^[A-Za-z0-9_-]+$/.test(folderId)) return;
+
+    // 폴더 ID별 대표 표시 이름 (없으면 파일명에서 자동 추정)
+    const FOLDER_LABELS = {
+      '1JKDpfFg1qgphHVGJScDFVAGaN4kGGxOa': { title: '고야드 (Goyard) · 여권지갑', brand: '고야드 (Goyard)', item: '여권지갑' }
+    };
+
+    const view = document.getElementById('folderView');
+    const titleEl = document.getElementById('folderTitle');
+    const metaEl = document.getElementById('folderMeta');
+    const gridEl = document.getElementById('folderGrid');
+    const subEl = document.getElementById('folderSubfolders');
+    const kakaoCtxEl = document.getElementById('folderKakaoCtx');
+    const kakaoTitleEl = document.getElementById('folderKakaoTitle');
+    const copyBtns = [document.getElementById('folderCopyBtn'), document.getElementById('folderCopyBtnBottom')].filter(Boolean);
+    if (!view || !titleEl || !metaEl || !gridEl) return;
+
+    document.body.classList.add('om-folder-mode');
+    view.hidden = false;
+
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const cleanName = name => String(name || '').replace(/\.[^.]+$/, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+
+    function deriveLabel(files) {
+      const known = FOLDER_LABELS[folderId];
+      if (known) return known;
+      const tokens = String((files && files[0] && files[0].name) || '').replace(/\.[^.]+$/, '').split('_').map(t => t.trim()).filter(Boolean);
+      if (tokens.length) {
+        const brand = tokens[0];
+        const rest = tokens.slice(1).filter(t => !/^\d+\s*(컬러|color|개|종|size)?$/i.test(t));
+        const item = rest.length ? rest[rest.length - 1] : '';
+        return { title: item ? (brand + ' · ' + item) : brand, brand, item };
+      }
+      return { title: '오리진마켓 셀렉션', brand: 'ORIGIN MARKET', item: '' };
+    }
+
+    function currentFolderUrl() {
+      return window.location.origin + window.location.pathname + '?folder=' + encodeURIComponent(folderId);
+    }
+
+    function syncUrl(fid) {
+      try {
+        const p = new URLSearchParams(window.location.search);
+        p.set('folder', fid);
+        history.replaceState(null, '', window.location.pathname + '?' + p.toString());
+      } catch (e) {}
+    }
+
+    function legacyCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+
+    let copyTimer = null;
+    async function copyFolderLink() {
+      const url = currentFolderUrl();
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(url); ok = true; }
+      } catch (e) {}
+      if (!ok) ok = legacyCopy(url);
+      const label = ok ? '링크가 복사되었습니다' : '주소창의 링크를 복사해 주세요';
+      copyBtns.forEach(b => {
+        b.classList.add('is-copied');
+        const span = b.querySelector('span');
+        if (span) { if (!b.dataset.origLabel) b.dataset.origLabel = span.textContent; span.textContent = label; }
+      });
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyBtns.forEach(b => {
+          b.classList.remove('is-copied');
+          const span = b.querySelector('span');
+          if (span && b.dataset.origLabel) span.textContent = b.dataset.origLabel;
+        });
+      }, 2200);
+    }
+    copyBtns.forEach(b => b.addEventListener('click', copyFolderLink));
+
+    function renderFolderCards(files, label) {
+      if (!files || !files.length) {
+        gridEl.innerHTML = '<div class="status-msg">이 폴더에 등록된 상품 사진이 없습니다. 카카오톡 1:1 문의로 재고를 확인해 주세요.</div>';
+        return;
+      }
+      gridEl.innerHTML = '<div class="product-grid">' + files.map((f, i) => {
+        const disp = cleanName(f.name) || ('상품 ' + (i + 1));
+        return `
+      <article class="prod-card" data-fid="${esc(f.id)}" data-name="${esc(disp)}" data-brand="${esc(label.title)}">
+        <div class="prod-thumb">
+          <img src="api/img/${esc(f.id)}" alt="${esc(disp)}" loading="${i < 4 ? 'eager' : 'lazy'}" />
+          <span class="prod-tag">국내배송</span>
+        </div>
+        <div class="prod-body">
+          <span class="prod-brand">${esc(label.title)}</span>
+          <span class="prod-name">${esc(disp)}</span>
+          <div class="prod-foot">
+            <span>가격 문의</span>
+            <span>카톡 연결 →</span>
+          </div>
+        </div>
+      </article>`;
+      }).join('') + '</div>';
+      gridEl.querySelectorAll('.prod-card').forEach(card => {
+        card.addEventListener('click', () => openModal('api/img/' + card.dataset.fid, card.dataset.brand, card.dataset.name));
+      });
+    }
+
+    async function loadFolder(fid) {
+      folderId = fid;
+      metaEl.textContent = '상품 사진을 불러오고 있습니다...';
+      try {
+        const res = await fetch('api/folder/' + encodeURIComponent(fid));
+        const data = await res.json();
+        const files = data.files || [];
+        const folders = data.folders || [];
+        const label = deriveLabel(files);
+        titleEl.textContent = label.title;
+        document.title = label.title + ' | 오리진마켓 Origin Market';
+        metaEl.textContent = files.length ? ('상품 사진 ' + files.length + '개 · 가격은 카카오톡으로 문의') : '품목 폴더';
+        if (kakaoCtxEl) kakaoCtxEl.textContent = '/ ' + label.title;
+        if (kakaoTitleEl) kakaoTitleEl.textContent = '[' + label.title + '] 실시간 재고 & 가격, 카톡으로 바로 확인하세요';
+        document.querySelectorAll('#folderView [data-om-loc]').forEach(el => el.setAttribute('data-om-context', label.title.slice(0, 32)));
+        if (folders.length) {
+          subEl.hidden = false;
+          subEl.innerHTML = folders.map(sf => `<button type="button" class="folder-sub-btn" data-id="${esc(sf.id)}">${esc(sf.name || '품목')}</button>`).join('');
+          subEl.querySelectorAll('.folder-sub-btn').forEach(btn => btn.addEventListener('click', () => {
+            loadFolder(btn.dataset.id);
+          }));
+        } else {
+          subEl.hidden = true;
+          subEl.innerHTML = '';
+        }
+        renderFolderCards(files, label);
+        syncUrl(fid);
+      } catch (e) {
+        titleEl.textContent = '품목을 불러오지 못했습니다';
+        metaEl.textContent = '잠시 후 새로고침하거나 카카오톡으로 문의해 주세요.';
+        gridEl.innerHTML = '<div class="status-msg">상품 사진을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div>';
+      }
+    }
+
+    loadFolder(folderId);
+  })();
+
 </script>
 <style>
 /* AGENT START — 오리진마켓 AI 안내 캐릭터 위젯 (soft UI v2) */
