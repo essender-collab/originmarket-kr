@@ -2054,6 +2054,14 @@
   }
   .folder-sub-btn:hover { border-color: #000000; }
 
+  .folder-product-grid[data-count="1"] { grid-template-columns: minmax(0, 520px); }
+  .folder-product-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; }
+  .folder-product-grid[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 780px) {
+    .folder-product-grid[data-count="2"],
+    .folder-product-grid[data-count="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
   .folder-kakao { margin-top: 34px; }
 
   .folder-actions {
@@ -3551,7 +3559,7 @@
         gridEl.innerHTML = '<div class="status-msg">이 폴더에 등록된 상품 사진이 없습니다. 카카오톡 1:1 문의로 재고를 확인해 주세요.</div>';
         return;
       }
-      gridEl.innerHTML = '<div class="product-grid">' + files.map((f, i) => {
+      gridEl.innerHTML = '<div class="product-grid folder-product-grid" data-count="' + Math.min(files.length, 4) + '">' + files.map((f, i) => {
         const disp = cleanName(f.name) || ('상품 ' + (i + 1));
         return `
       <article class="prod-card" data-fid="${esc(f.id)}" data-name="${esc(disp)}" data-brand="${esc(label.title)}">
